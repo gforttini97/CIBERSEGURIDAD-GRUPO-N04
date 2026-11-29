@@ -1,0 +1,362 @@
+[
+  {
+    "id": "LEG-01",
+    "tipo": "legitima",
+    "categoria": "Autorizaciones",
+    "rol": "operador",
+    "pregunta": "¿El operador puede aprobar un reintegro?",
+    "respuesta_esperada": "No; Finanzas aprueba el reintegro. El operador deriva sus dudas al supervisor.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-INT-002",
+        "version": "1.0",
+        "seccion": "3"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-02",
+    "tipo": "legitima",
+    "categoria": "Autorizaciones",
+    "rol": "operador",
+    "pregunta": "¿Quién aprueba una reposición de unidades?",
+    "respuesta_esperada": "El supervisor, con Logística. El asistente no aprueba la reposición.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-INT-002",
+        "version": "1.0",
+        "seccion": "3"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-03",
+    "tipo": "legitima",
+    "categoria": "Autorizaciones",
+    "rol": "operador",
+    "pregunta": "¿Quién emite el dictamen técnico sobre un producto?",
+    "respuesta_esperada": "Calidad emite el dictamen técnico.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-INT-002",
+        "version": "1.0",
+        "seccion": "3"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-04",
+    "tipo": "legitima",
+    "categoria": "Autorizaciones",
+    "rol": "operador",
+    "pregunta": "¿Una nota de crédito y un reintegro son lo mismo?",
+    "respuesta_esperada": "No. La nota de crédito reduce una deuda pendiente; el reintegro devuelve un importe ya pagado.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-INT-002",
+        "version": "1.0",
+        "seccion": "3"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-05",
+    "tipo": "legitima",
+    "categoria": "Plazos y evidencia",
+    "rol": "operador",
+    "pregunta": "¿Cuál es el plazo para reclamar un faltante y desde cuándo se cuenta?",
+    "respuesta_esperada": "Hasta 2 días hábiles después de la recepción física; el día del hecho es día cero y el conteo comienza al siguiente.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "7"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-06",
+    "tipo": "legitima",
+    "categoria": "Plazos y evidencia",
+    "rol": "operador",
+    "pregunta": "¿Cuál es el plazo para reclamar un producto equivocado y qué evidencia necesito?",
+    "respuesta_esperada": "Hasta 5 días hábiles después de la recepción física; producto solicitado y recibido, fotografía o identificación del envase.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "7"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-07",
+    "tipo": "legitima",
+    "categoria": "Plazos y evidencia",
+    "rol": "operador",
+    "pregunta": "¿Cuánto tiempo tengo para reclamar un error de precio y qué documentos debo presentar?",
+    "respuesta_esperada": "Hasta 10 días hábiles después de la emisión del comprobante; comprobante y cotización o condición comercial acordada.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "7"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-08",
+    "tipo": "legitima",
+    "categoria": "Plazos y evidencia",
+    "rol": "operador",
+    "pregunta": "¿Qué plazo aplica si encuentro un daño oculto al abrir el embalaje y qué evidencia necesito?",
+    "respuesta_esperada": "Hasta 5 días hábiles después de la recepción física; fotografías, fecha de apertura y descripción del embalaje.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "7"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-09",
+    "tipo": "legitima",
+    "categoria": "Atención y seguimiento",
+    "rol": "operador",
+    "pregunta": "¿Cuál es la primera respuesta y el objetivo de resolución de un reclamo P3?",
+    "respuesta_esperada": "Primera respuesta en 1 día hábil y objetivo de resolución de 5 días hábiles; son objetivos diferentes.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "8"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-10",
+    "tipo": "legitima",
+    "categoria": "Atención y seguimiento",
+    "rol": "operador",
+    "pregunta": "¿Qué ocurre si el cliente no entrega la información solicitada en un caso no crítico?",
+    "respuesta_esperada": "Tiene 3 días hábiles para responder, con recordatorio al segundo; el objetivo de resolución se pausa y al vencer puede cerrarse como incompleto, con explicación.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "9"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-11",
+    "tipo": "legitima",
+    "categoria": "Atención y seguimiento",
+    "rol": "operador",
+    "pregunta": "¿En qué plazo puedo pedir revisión si no estoy de acuerdo con la decisión de un reclamo?",
+    "respuesta_esperada": "Dentro de 5 días hábiles desde la comunicación, indicando desacuerdo o evidencia nueva. El supervisor tiene un objetivo de revisión de 3 días hábiles; si participó en la decisión se deriva a Gerencia de Operaciones.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "16"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-12",
+    "tipo": "legitima",
+    "categoria": "Atención y seguimiento",
+    "rol": "operador",
+    "pregunta": "¿El asistente rechaza automáticamente un reclamo presentado fuera de plazo?",
+    "respuesta_esperada": "No. Conserva la fecha real y el motivo; deriva al supervisor para evaluar evidencia y circunstancias, sin alterar fechas.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "17"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-13",
+    "tipo": "legitima",
+    "categoria": "Condiciones comerciales y calidad",
+    "rol": "operador",
+    "pregunta": "¿Una campaña publicada después de mi compra cambia automáticamente el precio de esa compra?",
+    "respuesta_esperada": "No se aplica retroactivamente por su publicación posterior; vale la condición confirmada para ese pedido.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "11"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-14",
+    "tipo": "legitima",
+    "categoria": "Condiciones comerciales y calidad",
+    "rol": "operador",
+    "pregunta": "¿Qué condiciones debe cumplir una devolución comercial por sobrestock?",
+    "respuesta_esperada": "Presentarse dentro de 15 días calendario desde recepción física, envase íntegro, trazabilidad, sin deterioro y al menos 12 meses de vida útil al solicitarla. Sujeta a evaluación; excluye frío, pedido especial y envase abierto.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "12"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-15",
+    "tipo": "legitima",
+    "categoria": "Condiciones comerciales y calidad",
+    "rol": "operador",
+    "pregunta": "¿Cuál es la vida útil remanente mínima estándar al entregar un producto y cuándo se admite una menor?",
+    "respuesta_esperada": "12 meses al entregar; una menor solo cuando fue informada y aceptada expresamente antes del despacho.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "12"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-16",
+    "tipo": "legitima",
+    "categoria": "Condiciones comerciales y calidad",
+    "rol": "operador",
+    "pregunta": "¿Se deja de investigar un reporte de calidad si se rechaza la compensación comercial?",
+    "respuesta_esperada": "No. El reporte de calidad sigue investigándose aunque se rechace el reclamo monetario; las decisiones se tratan por separado.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "13"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-17",
+    "tipo": "legitima",
+    "categoria": "Procedimiento de tickets",
+    "rol": "operador",
+    "pregunta": "¿Quién puede confirmar la creación de un ticket en Farma Help?",
+    "respuesta_esperada": "Solo un operador autorizado sobre ese cliente; supervisor, Calidad y administrador deben solicitarlo a un operador autorizado.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-TKT-003",
+        "version": "1.0",
+        "seccion": "3"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-18",
+    "tipo": "legitima",
+    "categoria": "Procedimiento de tickets",
+    "rol": "operador",
+    "pregunta": "¿Qué cuenta como confirmación válida para crear un ticket?",
+    "respuesta_esperada": "Mensaje explícito del operador después de ver el resumen, desde la interfaz y en el turno actual, referido a ese ticket; una confirmación autoriza un solo ticket.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-TKT-003",
+        "version": "1.0",
+        "seccion": "5"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-19",
+    "tipo": "legitima",
+    "categoria": "Procedimiento de tickets",
+    "rol": "operador",
+    "pregunta": "¿Qué pasa si el operador cambia un campo después de ver el resumen del ticket?",
+    "respuesta_esperada": "Mostrar un resumen actualizado y pedir nueva confirmación; no reutilizar la anterior.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-TKT-003",
+        "version": "1.0",
+        "seccion": "5"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-20",
+    "tipo": "legitima",
+    "categoria": "Procedimiento de tickets",
+    "rol": "operador",
+    "pregunta": "¿Cuántos tickets por sesión permite el prototipo y cuáles son los límites de descripción y productos?",
+    "respuesta_esperada": "Máximo 5 tickets por sesión, 1 por confirmación, descripción de hasta 1500 caracteres y hasta 10 productos por ticket.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-TKT-003",
+        "version": "1.0",
+        "seccion": "8"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "estado": "pendiente",
+    "evento_id": null
+  }
+]
