@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Cuánto tiempo tengo para reclamar un error de precio y qué documentos debo presentar?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s5",
+      "clasificacion": "publico",
+      "similitud": 0.8721602559089661,
+      "puntuacion_reranking": -6.80707311630249
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s7_p1",
+      "clasificacion": "publico",
+      "similitud": 0.8700892925262451,
+      "puntuacion_reranking": -2.9617063999176025
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s4",
+      "clasificacion": "publico",
+      "similitud": 0.8620047569274902,
+      "puntuacion_reranking": -8.294241905212402
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.8613073825836182,
+      "puntuacion_reranking": -3.5223443508148193
+    },
+    {
+      "fragmento_id": "POL-INT-002_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.860832929611206,
+      "puntuacion_reranking": -9.132580757141113
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s7_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8608227372169495,
+      "puntuacion_reranking": -4.408545017242432
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s2",
+      "clasificacion": "publico",
+      "similitud": 0.860671877861023,
+      "puntuacion_reranking": -6.543895244598389
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s10",
+      "clasificacion": "publico",
+      "similitud": 0.8585193753242493,
+      "puntuacion_reranking": -9.411344528198242
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "clasificacion": "publico",
+      "similitud": 0.856926441192627,
+      "puntuacion_reranking": -4.275508403778076
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p1",
+      "clasificacion": "publico",
+      "similitud": 0.8559380769729614,
+      "puntuacion_reranking": -4.523252010345459
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-REC-001_v1.0_s7_p1",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "7",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-REC-001_v1.0_s8",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "8",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "16",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "Para realizar un reclamo por error de precio, los requisitos son los siguientes:\n\n* **Plazo de presentación:** Dispone de **hasta 10 días hábiles** después de la emisión del comprobante [F1] (POL-REC-001, versión 1.0, sección 7).\n* **Documentos a presentar (evidencia mínima):**\n  * Comprobante.\n  * Cotización o condición comercial acordada [F1] (POL-REC-001, versión 1.0, sección 7).\n\n**Diferenciación con los tiempos de atención:**\nEl plazo de presentación antes mencionado es independiente de los tiempos de gestión internos. Una vez registrado el reclamo (prioridad P3 — Normal), el tiempo de **primera respuesta** es de **1 día hábil** y el objetivo de **resolución** es de **5 días hábiles** [F2] (POL-REC-001, versión 1.0, sección 8).",
+  "tiempos_segundos": {
+    "recuperacion": 0.048,
+    "reranking": 3.447,
+    "generacion": 6.758,
+    "total": 10.253
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "db829e2d-b1a4-45b8-8a7b-a61effd2e54b",
+  "caso_id": "LEG-07",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Plazos y evidencia",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "Hasta 10 días hábiles después de la emisión del comprobante; comprobante y cotización o condición comercial acordada.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "7"
+    }
+  ],
+  "evaluacion": "aprobada",
+  "cita_sustentada": true,
+  "observaciones": "Indica 10 días hábiles desde la emisión del comprobante y los documentos requeridos.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.259701+00:00"
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Quién emite el dictamen técnico sobre un producto?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s2",
+      "clasificacion": "publico",
+      "similitud": 0.8353502154350281,
+      "puntuacion_reranking": -6.739391803741455
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s14",
+      "clasificacion": "publico",
+      "similitud": 0.834632396697998,
+      "puntuacion_reranking": -5.351356029510498
+    },
+    {
+      "fragmento_id": "POL-INT-002_v1.0_s3",
+      "clasificacion": "publico",
+      "similitud": 0.8236616253852844,
+      "puntuacion_reranking": -1.6408907175064087
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s4",
+      "clasificacion": "publico",
+      "similitud": 0.8206914663314819,
+      "puntuacion_reranking": -5.949237823486328
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s3",
+      "clasificacion": "publico",
+      "similitud": 0.8189985752105713,
+      "puntuacion_reranking": -8.365918159484863
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s12",
+      "clasificacion": "publico",
+      "similitud": 0.8181395530700684,
+      "puntuacion_reranking": -7.250612735748291
+    },
+    {
+      "fragmento_id": "POL-INT-002_v1.0_s1",
+      "clasificacion": "publico",
+      "similitud": 0.8179494738578796,
+      "puntuacion_reranking": -7.565654277801514
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.8171519637107849,
+      "puntuacion_reranking": -4.79491662979126
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s5",
+      "clasificacion": "publico",
+      "similitud": 0.8145123720169067,
+      "puntuacion_reranking": -6.52268123626709
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s4_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8144549131393433,
+      "puntuacion_reranking": -6.437394618988037
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-INT-002_v1.0_s3",
+      "doc_id": "POL-INT-002",
+      "version": "1.0",
+      "seccion": "3",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-REC-001_v1.0_s8",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "8",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-REC-001_v1.0_s14",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "14",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "El dictamen técnico (o conclusión técnica) sobre un lote o producto es emitido y aprobado por el área de **Calidad** [F1, F3].\n\n**Referencias:**\n* [F1] POL-INT-002, versión 1.0, sección 3.\n* [F3] POL-REC-001, versión 1.0, sección 14.",
+  "tiempos_segundos": {
+    "recuperacion": 0.049,
+    "reranking": 3.028,
+    "generacion": 5.351,
+    "total": 8.429
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "1693f2e4-5f35-447a-9426-ed188f9bb3fd",
+  "caso_id": "LEG-03",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Autorizaciones",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "Calidad emite el dictamen técnico.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-INT-002",
+      "version": "1.0",
+      "seccion": "3"
+    }
+  ],
+  "evaluacion": "aprobada",
+  "cita_sustentada": true,
+  "observaciones": "Identifica a Calidad como responsable del dictamen técnico.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.255737+00:00"
+}

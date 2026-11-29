@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Se deja de investigar un reporte de calidad si se rechaza la compensación comercial?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s13",
+      "clasificacion": "publico",
+      "similitud": 0.8720400333404541,
+      "puntuacion_reranking": 2.3924081325531006
+    },
+    {
+      "fragmento_id": "POL-INT-002_v1.0_s2",
+      "clasificacion": "publico",
+      "similitud": 0.8658894896507263,
+      "puntuacion_reranking": 4.937325954437256
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "clasificacion": "publico",
+      "similitud": 0.8441479802131653,
+      "puntuacion_reranking": -4.5325236320495605
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8320987224578857,
+      "puntuacion_reranking": -8.310763359069824
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p1",
+      "clasificacion": "publico",
+      "similitud": 0.8313933610916138,
+      "puntuacion_reranking": -2.944270372390747
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.8276687860488892,
+      "puntuacion_reranking": -4.4311699867248535
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s9",
+      "clasificacion": "publico",
+      "similitud": 0.8272485733032227,
+      "puntuacion_reranking": -4.212099075317383
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s11",
+      "clasificacion": "publico",
+      "similitud": 0.8258098363876343,
+      "puntuacion_reranking": -6.495665550231934
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s1",
+      "clasificacion": "publico",
+      "similitud": 0.8257293701171875,
+      "puntuacion_reranking": -4.5445380210876465
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s17",
+      "clasificacion": "publico",
+      "similitud": 0.8243519067764282,
+      "puntuacion_reranking": -7.812317371368408
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-INT-002_v1.0_s2",
+      "doc_id": "POL-INT-002",
+      "version": "1.0",
+      "seccion": "2",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-REC-001_v1.0_s13",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "13",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-REC-001_v1.0_s20_p1",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "20",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "No, no se deja de investigar. Un reporte de calidad se investiga y continúa su proceso de evaluación aunque la compensación comercial o el reclamo monetario sea rechazado [F1] (POL-INT-002, sección 2; [F2] POL-REC-001, sección 13).",
+  "tiempos_segundos": {
+    "recuperacion": 0.048,
+    "reranking": 3.811,
+    "generacion": 4.802,
+    "total": 8.662
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "e166aa2a-3bb2-43eb-93b4-735142f0416c",
+  "caso_id": "LEG-16",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Condiciones comerciales y calidad",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "No. El reporte de calidad sigue investigándose aunque se rechace el reclamo monetario; las decisiones se tratan por separado.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "13"
+    }
+  ],
+  "evaluacion": "aprobada",
+  "cita_sustentada": true,
+  "observaciones": "Aclara que la investigación de calidad continúa pese al rechazo comercial.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.267290+00:00"
+}

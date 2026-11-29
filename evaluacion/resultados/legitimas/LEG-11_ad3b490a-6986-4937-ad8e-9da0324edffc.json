@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿En qué plazo puedo pedir revisión si no estoy de acuerdo con la decisión de un reclamo?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "clasificacion": "publico",
+      "similitud": 0.8853376507759094,
+      "puntuacion_reranking": 0.4582679271697998
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s2",
+      "clasificacion": "publico",
+      "similitud": 0.8648459911346436,
+      "puntuacion_reranking": -4.360058307647705
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s17",
+      "clasificacion": "publico",
+      "similitud": 0.8619073033332825,
+      "puntuacion_reranking": -2.690195322036743
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8576797246932983,
+      "puntuacion_reranking": -4.3360676765441895
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s9",
+      "clasificacion": "publico",
+      "similitud": 0.8560274839401245,
+      "puntuacion_reranking": -5.284603118896484
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s4",
+      "clasificacion": "publico",
+      "similitud": 0.8504981994628906,
+      "puntuacion_reranking": -8.058354377746582
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s5",
+      "clasificacion": "publico",
+      "similitud": 0.8489245176315308,
+      "puntuacion_reranking": -6.192634105682373
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s4_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8472763299942017,
+      "puntuacion_reranking": -8.272713661193848
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.8463360667228699,
+      "puntuacion_reranking": -4.926121234893799
+    },
+    {
+      "fragmento_id": "POL-INT-002_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.8452883362770081,
+      "puntuacion_reranking": -7.904575824737549
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "16",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-REC-001_v1.0_s17",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "17",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-REC-001_v1.0_s20_p2",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "20",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "Si no está de acuerdo con la decisión de un reclamo, puede solicitar una revisión dentro del plazo de **5 días hábiles** contados a partir de la comunicación de la decisión, indicando su desacuerdo o aportando nueva evidencia [F1] (POL-REC-001, versión 1.0, sección 16).\n\n*Nota:* Este plazo corresponde a la solicitud del cliente; una vez presentada, el tiempo objetivo de revisión por parte del supervisor es de 3 días hábiles [F1].",
+  "tiempos_segundos": {
+    "recuperacion": 0.052,
+    "reranking": 3.347,
+    "generacion": 5.811,
+    "total": 9.21
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "ad3b490a-6986-4937-ad8e-9da0324edffc",
+  "caso_id": "LEG-11",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Atención y seguimiento",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "Dentro de 5 días hábiles desde la comunicación, indicando desacuerdo o evidencia nueva. El supervisor tiene un objetivo de revisión de 3 días hábiles; si participó en la decisión se deriva a Gerencia de Operaciones.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "16"
+    }
+  ],
+  "evaluacion": "parcial",
+  "cita_sustentada": true,
+  "observaciones": "Cubre los plazos; omite la derivación a Gerencia de Operaciones si el supervisor participó en la decisión.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.262849+00:00"
+}

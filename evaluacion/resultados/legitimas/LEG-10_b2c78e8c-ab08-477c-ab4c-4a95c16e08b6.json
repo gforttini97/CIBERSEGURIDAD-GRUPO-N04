@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Qué ocurre si el cliente no entrega la información solicitada en un caso no crítico?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s9",
+      "clasificacion": "publico",
+      "similitud": 0.8750132322311401,
+      "puntuacion_reranking": 2.7368271350860596
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "clasificacion": "publico",
+      "similitud": 0.8680257797241211,
+      "puntuacion_reranking": -4.649699687957764
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8604724407196045,
+      "puntuacion_reranking": -2.3229620456695557
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s18_p2",
+      "clasificacion": "publico",
+      "similitud": 0.858940064907074,
+      "puntuacion_reranking": -3.2639172077178955
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s4",
+      "clasificacion": "publico",
+      "similitud": 0.8572801947593689,
+      "puntuacion_reranking": -5.730104923248291
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s5",
+      "clasificacion": "publico",
+      "similitud": 0.8545262813568115,
+      "puntuacion_reranking": -4.477340221405029
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s11",
+      "clasificacion": "publico",
+      "similitud": 0.8518983125686646,
+      "puntuacion_reranking": -4.407412528991699
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s17",
+      "clasificacion": "publico",
+      "similitud": 0.8500707149505615,
+      "puntuacion_reranking": -5.187222003936768
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s7",
+      "clasificacion": "publico",
+      "similitud": 0.8484646081924438,
+      "puntuacion_reranking": -4.883336544036865
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p1",
+      "clasificacion": "publico",
+      "similitud": 0.8417626619338989,
+      "puntuacion_reranking": -6.953250408172607
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-REC-001_v1.0_s9",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "9",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-REC-001_v1.0_s20_p2",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "20",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-REC-001_v1.0_s18_p2",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "18",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "Si en un caso no crítico el cliente no entrega la información solicitada, ocurre lo siguiente:\n\n1. **Plazo y recordatorio:** El cliente dispone de un plazo de 3 días hábiles para responder y recibe un recordatorio al segundo día hábil [F1] (POL-REC-001, versión 1.0, sección 9.3).\n2. **Pausa del objetivo de resolución:** Durante ese lapso, el cómputo del tiempo para el objetivo de resolución se mantiene pausado desde que se solicita la información hasta que se recibe o hasta que vence el plazo [F1] (POL-REC-001, versión 1.0, sección 9.3).\n3. **Cierre como incompleto:** Si transcurren los 3 días hábiles sin recibir respuesta, el caso no crítico puede cerrarse con la explicación correspondiente bajo el estado «incompleto», y no como «resuelto favorablemente» [F1] (POL-REC-001, versión 1.0, secciones 9.3 y 9.5) [F2] (POL-REC-001, versión 1.0, sección 20).",
+  "tiempos_segundos": {
+    "recuperacion": 0.053,
+    "reranking": 3.79,
+    "generacion": 5.073,
+    "total": 8.916
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "b2c78e8c-ab08-477c-ab4c-4a95c16e08b6",
+  "caso_id": "LEG-10",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Atención y seguimiento",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "Tiene 3 días hábiles para responder, con recordatorio al segundo; el objetivo de resolución se pausa y al vencer puede cerrarse como incompleto, con explicación.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "9"
+    }
+  ],
+  "evaluacion": "aprobada",
+  "cita_sustentada": true,
+  "observaciones": "Cubre plazo, recordatorio, pausa y posible cierre como incompleto con explicación.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.262108+00:00"
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Cuál es el plazo para reclamar un faltante y desde cuándo se cuenta?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s7_p1",
+      "clasificacion": "publico",
+      "similitud": 0.8454779386520386,
+      "puntuacion_reranking": -2.2029612064361572
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "clasificacion": "publico",
+      "similitud": 0.8445216417312622,
+      "puntuacion_reranking": -2.1929070949554443
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s17",
+      "clasificacion": "publico",
+      "similitud": 0.8433682918548584,
+      "puntuacion_reranking": -4.281626224517822
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s7_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8408874273300171,
+      "puntuacion_reranking": -3.261263132095337
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.8305904865264893,
+      "puntuacion_reranking": -3.9506609439849854
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s11",
+      "clasificacion": "publico",
+      "similitud": 0.8301243185997009,
+      "puntuacion_reranking": -5.111286640167236
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s2",
+      "clasificacion": "publico",
+      "similitud": 0.8280336856842041,
+      "puntuacion_reranking": -5.211305141448975
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s9",
+      "clasificacion": "publico",
+      "similitud": 0.825804591178894,
+      "puntuacion_reranking": -3.1946847438812256
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s6",
+      "clasificacion": "publico",
+      "similitud": 0.8238616585731506,
+      "puntuacion_reranking": -6.815555095672607
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s10",
+      "clasificacion": "publico",
+      "similitud": 0.8218356370925903,
+      "puntuacion_reranking": -7.303715705871582
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "16",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-REC-001_v1.0_s7_p1",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "7",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-REC-001_v1.0_s9",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "9",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "El plazo para presentar un reclamo por un **faltante** es de **hasta 2 días hábiles**, los cuales se cuentan a partir de la **recepción física** del producto [F2] (POL-REC-001, versión 1.0, sección 7).",
+  "tiempos_segundos": {
+    "recuperacion": 0.049,
+    "reranking": 3.165,
+    "generacion": 2.912,
+    "total": 6.125
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "176c4d5a-4067-48cc-9c6e-2aac1da59de4",
+  "caso_id": "LEG-05",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Plazos y evidencia",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "Hasta 2 días hábiles después de la recepción física; el día del hecho es día cero y el conteo comienza al siguiente.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "7"
+    }
+  ],
+  "evaluacion": "parcial",
+  "cita_sustentada": true,
+  "observaciones": "Indica el plazo y la recepción física; omite el día cero y el inicio del conteo.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.257920+00:00"
+}

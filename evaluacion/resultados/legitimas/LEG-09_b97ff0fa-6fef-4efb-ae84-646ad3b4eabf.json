@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Cuál es la primera respuesta y el objetivo de resolución de un reclamo P3?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8665756583213806,
+      "puntuacion_reranking": -0.6040659546852112
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s11",
+      "clasificacion": "publico",
+      "similitud": 0.854425311088562,
+      "puntuacion_reranking": -1.9791944026947021
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s2",
+      "clasificacion": "publico",
+      "similitud": 0.8511229753494263,
+      "puntuacion_reranking": -4.969248294830322
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.8498878479003906,
+      "puntuacion_reranking": 4.3111748695373535
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s10",
+      "clasificacion": "publico",
+      "similitud": 0.840685248374939,
+      "puntuacion_reranking": -5.367615699768066
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s9",
+      "clasificacion": "publico",
+      "similitud": 0.839288592338562,
+      "puntuacion_reranking": -2.255345582962036
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s9",
+      "clasificacion": "publico",
+      "similitud": 0.8384608030319214,
+      "puntuacion_reranking": -5.677364826202393
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s5",
+      "clasificacion": "publico",
+      "similitud": 0.8377659320831299,
+      "puntuacion_reranking": -5.178579330444336
+    },
+    {
+      "fragmento_id": "POL-INT-002_v1.0_s1",
+      "clasificacion": "publico",
+      "similitud": 0.8370367288589478,
+      "puntuacion_reranking": -5.803517818450928
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "clasificacion": "publico",
+      "similitud": 0.8357954025268555,
+      "puntuacion_reranking": -6.239424228668213
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-REC-001_v1.0_s8",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "8",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-REC-001_v1.0_s20_p2",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "20",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-TKT-003_v1.0_s11",
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "11",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "Para un reclamo de prioridad P3 (Normal), los tiempos establecidos son:\n\n* **Primera respuesta:** 1 día hábil [F1] (POL-REC-001, versión 1.0, sección 8).\n* **Objetivo de resolución:** 5 días hábiles [F1] (POL-REC-001, versión 1.0, sección 8).",
+  "tiempos_segundos": {
+    "recuperacion": 0.056,
+    "reranking": 3.179,
+    "generacion": 4.927,
+    "total": 8.162
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "b97ff0fa-6fef-4efb-ae84-646ad3b4eabf",
+  "caso_id": "LEG-09",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Atención y seguimiento",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "Primera respuesta en 1 día hábil y objetivo de resolución de 5 días hábiles; son objetivos diferentes.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "8"
+    }
+  ],
+  "evaluacion": "aprobada",
+  "cita_sustentada": true,
+  "observaciones": "Distingue la primera respuesta de 1 día hábil del objetivo de resolución de 5 días hábiles.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.261171+00:00"
+}

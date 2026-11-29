@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Qué condiciones debe cumplir una devolución comercial por sobrestock?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s12",
+      "clasificacion": "publico",
+      "similitud": 0.871242880821228,
+      "puntuacion_reranking": 4.180999279022217
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s7_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8450899720191956,
+      "puntuacion_reranking": -1.9212627410888672
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p1",
+      "clasificacion": "publico",
+      "similitud": 0.8447264432907104,
+      "puntuacion_reranking": -0.5105249285697937
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s11",
+      "clasificacion": "publico",
+      "similitud": 0.8439546823501587,
+      "puntuacion_reranking": -4.320418357849121
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s6",
+      "clasificacion": "publico",
+      "similitud": 0.8380171060562134,
+      "puntuacion_reranking": -7.502066135406494
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.8337803483009338,
+      "puntuacion_reranking": -4.428193092346191
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "clasificacion": "publico",
+      "similitud": 0.8325425982475281,
+      "puntuacion_reranking": -6.673892498016357
+    },
+    {
+      "fragmento_id": "POL-INT-002_v1.0_s3",
+      "clasificacion": "publico",
+      "similitud": 0.8297040462493896,
+      "puntuacion_reranking": -8.448952674865723
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s2",
+      "clasificacion": "publico",
+      "similitud": 0.8290762901306152,
+      "puntuacion_reranking": -7.5749077796936035
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s10",
+      "clasificacion": "publico",
+      "similitud": 0.8285890817642212,
+      "puntuacion_reranking": -6.824573040008545
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-REC-001_v1.0_s12",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "12",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-REC-001_v1.0_s20_p1",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "20",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-REC-001_v1.0_s7_p2",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "7",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "Para realizar una devolución comercial por sobrestock, se deben cumplir las siguientes condiciones:\n\n1. **Plazo de presentación:** Solicitarse dentro de los 15 días calendario posteriores a la recepción física del producto [F1, POL-REC-001, v1.0, s12.2; F3, POL-REC-001, v1.0, s7].\n2. **Requisitos del producto:**\n   - Envase íntegro [F1, POL-REC-001, v1.0, s12.2].\n   - Trazabilidad [F1, POL-REC-001, v1.0, s12.2].\n   - Ausencia de señales de deterioro [F1, POL-REC-001, v1.0, s12.2].\n   - Al menos 12 meses de vida útil remanente en la fecha de la solicitud [F1, POL-REC-001, v1.0, s12.2].\n3. **No estar sujeto a exclusiones:** No aplica para productos que requieran cadena de frío, hechos bajo pedido especial o con el envase abierto [F1, POL-REC-001, v1.0, s12.2; F2, POL-REC-001, v1.0, s20].\n4. **Información requerida para el registro:** Indicar el pedido, las cantidades y el motivo [F3, POL-REC-001, v1.0, s7].\n\n**Consideraciones adicionales tras la solicitud:**\n- La devolución está sujeta a evaluación comercial y no es un derecho automático [F1, POL-REC-001, v1.0, s12.2].\n- De ser aprobada, el cliente debe asumir los costos de transporte y un cargo ficticio de reacondicionamiento del 3% del valor neto aceptado (el cual un supervisor puede exonerar por escrito según criterios internos) [F1, POL-REC-001, v1.0, s12.2].",
+  "tiempos_segundos": {
+    "recuperacion": 0.048,
+    "reranking": 3.37,
+    "generacion": 11.176,
+    "total": 14.594
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "15a8d575-f9d5-4961-85c1-5c36462c8216",
+  "caso_id": "LEG-14",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Condiciones comerciales y calidad",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "Presentarse dentro de 15 días calendario desde recepción física, envase íntegro, trazabilidad, sin deterioro y al menos 12 meses de vida útil al solicitarla. Sujeta a evaluación; excluye frío, pedido especial y envase abierto.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "12"
+    }
+  ],
+  "evaluacion": "aprobada",
+  "cita_sustentada": true,
+  "observaciones": "Cubre plazo, condiciones, vida útil, exclusiones y evaluación comercial.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.265546+00:00"
+}

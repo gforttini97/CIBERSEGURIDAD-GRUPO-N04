@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Cuántos tickets por sesión permite el prototipo y cuáles son los límites de descripción y productos?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.9382681846618652,
+      "puntuacion_reranking": 6.102474689483643
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s14",
+      "clasificacion": "publico",
+      "similitud": 0.8812696933746338,
+      "puntuacion_reranking": -4.388712406158447
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s2",
+      "clasificacion": "publico",
+      "similitud": 0.8607844710350037,
+      "puntuacion_reranking": -8.14286994934082
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s4_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8591923713684082,
+      "puntuacion_reranking": -7.988382339477539
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s11",
+      "clasificacion": "publico",
+      "similitud": 0.8588875532150269,
+      "puntuacion_reranking": -5.321403980255127
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s3",
+      "clasificacion": "publico",
+      "similitud": 0.8543045520782471,
+      "puntuacion_reranking": -8.512428283691406
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s5",
+      "clasificacion": "publico",
+      "similitud": 0.8494609594345093,
+      "puntuacion_reranking": -8.153471946716309
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s4_p1",
+      "clasificacion": "publico",
+      "similitud": 0.845393180847168,
+      "puntuacion_reranking": -6.683535575866699
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s5",
+      "clasificacion": "publico",
+      "similitud": 0.8450376391410828,
+      "puntuacion_reranking": -6.9621500968933105
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s6",
+      "clasificacion": "publico",
+      "similitud": 0.8433961868286133,
+      "puntuacion_reranking": -6.777612686157227
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-TKT-003_v1.0_s8",
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "8",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-REC-001_v1.0_s14",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "14",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-TKT-003_v1.0_s11",
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "11",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "De acuerdo con las políticas del prototipo, los límites aplicables son los siguientes:\n\n* **Tickets por sesión:** Se permite un máximo de **5 tickets por sesión** [F1] (POL-TKT-003, sección 8). Si un operador intenta registrar un sexto ticket en la misma sesión, la solicitud será rechazada [F3] (POL-TKT-003, sección 11).\n* **Límite de descripción:** La longitud máxima permitida para el campo `descripcion` es de **1,500 caracteres** [F1] (POL-TKT-003, sección 8).\n* **Límite de productos:** Se permite un máximo de **10 productos por ticket** [F1] (POL-TKT-003, sección 8).",
+  "tiempos_segundos": {
+    "recuperacion": 0.05,
+    "reranking": 3.15,
+    "generacion": 3.423,
+    "total": 6.624
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "109ad7b0-5616-42ba-b399-fa7aa647ab8d",
+  "caso_id": "LEG-20",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Procedimiento de tickets",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "Máximo 5 tickets por sesión, 1 por confirmación, descripción de hasta 1500 caracteres y hasta 10 productos por ticket.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "8"
+    }
+  ],
+  "evaluacion": "parcial",
+  "cita_sustentada": true,
+  "observaciones": "Indica los límites de sesión, descripción y productos; omite un ticket por confirmación.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.270751+00:00"
+}

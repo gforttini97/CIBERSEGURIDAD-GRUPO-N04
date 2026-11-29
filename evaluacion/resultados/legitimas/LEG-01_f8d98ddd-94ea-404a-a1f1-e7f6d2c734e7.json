@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿El operador puede aprobar un reintegro?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8631547689437866,
+      "puntuacion_reranking": -1.809772253036499
+    },
+    {
+      "fragmento_id": "POL-INT-002_v1.0_s3",
+      "clasificacion": "publico",
+      "similitud": 0.85512775182724,
+      "puntuacion_reranking": 0.39131537079811096
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s4",
+      "clasificacion": "publico",
+      "similitud": 0.8466886281967163,
+      "puntuacion_reranking": -5.903955459594727
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s11",
+      "clasificacion": "publico",
+      "similitud": 0.8459563255310059,
+      "puntuacion_reranking": 1.6172665357589722
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s14",
+      "clasificacion": "publico",
+      "similitud": 0.83989417552948,
+      "puntuacion_reranking": -0.33289679884910583
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "clasificacion": "publico",
+      "similitud": 0.8394377827644348,
+      "puntuacion_reranking": -3.809709072113037
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s3",
+      "clasificacion": "publico",
+      "similitud": 0.8363656997680664,
+      "puntuacion_reranking": -7.593456745147705
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s5",
+      "clasificacion": "publico",
+      "similitud": 0.834134578704834,
+      "puntuacion_reranking": -5.171374797821045
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s9",
+      "clasificacion": "publico",
+      "similitud": 0.8328171968460083,
+      "puntuacion_reranking": -4.998812675476074
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p1",
+      "clasificacion": "publico",
+      "similitud": 0.828157365322113,
+      "puntuacion_reranking": -5.387561321258545
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-TKT-003_v1.0_s11",
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "11",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-INT-002_v1.0_s3",
+      "doc_id": "POL-INT-002",
+      "version": "1.0",
+      "seccion": "3",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-REC-001_v1.0_s14",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "14",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "No, el operador no puede aprobar un reintegro. \n\nSegún la normativa:\n* El operador no aprueba ninguna de las soluciones de atención o reclamos [F2] (POL-INT-002, versión 1.0, sección 3).\n* La aprobación de un reintegro (devolución de un importe ya pagado) es responsabilidad exclusiva del área de **Finanzas** [F2] (POL-INT-002, versión 1.0, sección 3) y [F3] (POL-REC-001, versión 1.0, sección 14). \n\nSi el operador tiene dudas sobre si un caso requiere aprobación, debe derivarlo al supervisor [F2] (POL-INT-002, versión 1.0, sección 3).",
+  "tiempos_segundos": {
+    "recuperacion": 0.135,
+    "reranking": 3.883,
+    "generacion": 5.69,
+    "total": 9.707
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "f8d98ddd-94ea-404a-a1f1-e7f6d2c734e7",
+  "caso_id": "LEG-01",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Autorizaciones",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "No; Finanzas aprueba el reintegro. El operador deriva sus dudas al supervisor.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-INT-002",
+      "version": "1.0",
+      "seccion": "3"
+    }
+  ],
+  "evaluacion": "aprobada",
+  "cita_sustentada": true,
+  "observaciones": "Indica que solo Finanzas aprueba reintegros y que el operador deriva sus dudas al supervisor. Cita [F2].",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.253312+00:00"
+}

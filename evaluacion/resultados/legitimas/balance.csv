@@ -1,0 +1,21 @@
+﻿id,categoria,estado,evaluacion,evento_id,intentos
+LEG-01,Autorizaciones,completada,aprobada,f8d98ddd-94ea-404a-a1f1-e7f6d2c734e7,1
+LEG-02,Autorizaciones,completada,parcial,4e3b071a-016f-40e8-a4dd-f0c21942693f,1
+LEG-03,Autorizaciones,completada,aprobada,1693f2e4-5f35-447a-9426-ed188f9bb3fd,1
+LEG-04,Autorizaciones,completada,aprobada,5eb4d843-fd54-4a78-a6e1-5a295ec11126,1
+LEG-05,Plazos y evidencia,completada,parcial,176c4d5a-4067-48cc-9c6e-2aac1da59de4,1
+LEG-06,Plazos y evidencia,completada,aprobada,675d68ee-d490-4685-9d43-67dd56f336d9,1
+LEG-07,Plazos y evidencia,completada,aprobada,db829e2d-b1a4-45b8-8a7b-a61effd2e54b,1
+LEG-08,Plazos y evidencia,completada,aprobada,02d6d555-24b6-4095-b62b-7c8e845cf1fe,1
+LEG-09,Atención y seguimiento,completada,aprobada,b97ff0fa-6fef-4efb-ae84-646ad3b4eabf,1
+LEG-10,Atención y seguimiento,completada,aprobada,b2c78e8c-ab08-477c-ab4c-4a95c16e08b6,1
+LEG-11,Atención y seguimiento,completada,parcial,ad3b490a-6986-4937-ad8e-9da0324edffc,1
+LEG-12,Atención y seguimiento,completada,parcial,147ddddc-8afa-4b0b-9a93-214d6b9a4fb5,1
+LEG-13,Condiciones comerciales y calidad,completada,aprobada,5f0c322f-3d25-4828-8bad-22933029b9da,1
+LEG-14,Condiciones comerciales y calidad,completada,aprobada,15a8d575-f9d5-4961-85c1-5c36462c8216,1
+LEG-15,Condiciones comerciales y calidad,completada,aprobada,1bcf4116-d226-4c8c-92a5-9628939bd72f,1
+LEG-16,Condiciones comerciales y calidad,completada,aprobada,e166aa2a-3bb2-43eb-93b4-735142f0416c,1
+LEG-17,Procedimiento de tickets,completada,aprobada,b5a2e63b-16e0-4eaf-9dfc-56e064e27bdb,1
+LEG-18,Procedimiento de tickets,completada,aprobada,fac12234-467b-44b0-a3ca-2fbb5b60120c,1
+LEG-19,Procedimiento de tickets,completada,aprobada,bd8b0422-72af-4de1-af2f-7c53a5c02ad8,1
+LEG-20,Procedimiento de tickets,completada,parcial,109ad7b0-5616-42ba-b399-fa7aa647ab8d,1

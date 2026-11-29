@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Una campaña publicada después de mi compra cambia automáticamente el precio de esa compra?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-INT-002_v1.0_s2",
+      "clasificacion": "publico",
+      "similitud": 0.8391790390014648,
+      "puntuacion_reranking": -2.3135740756988525
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s11",
+      "clasificacion": "publico",
+      "similitud": 0.8368405103683472,
+      "puntuacion_reranking": -1.439862847328186
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s7_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8364114761352539,
+      "puntuacion_reranking": -5.654143810272217
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p2",
+      "clasificacion": "publico",
+      "similitud": 0.826674222946167,
+      "puntuacion_reranking": -8.413071632385254
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s5",
+      "clasificacion": "publico",
+      "similitud": 0.8231863379478455,
+      "puntuacion_reranking": -6.763527870178223
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s7_p1",
+      "clasificacion": "publico",
+      "similitud": 0.822288990020752,
+      "puntuacion_reranking": -6.708861827850342
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s10",
+      "clasificacion": "publico",
+      "similitud": 0.8213759660720825,
+      "puntuacion_reranking": -6.663769245147705
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s4_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8193339109420776,
+      "puntuacion_reranking": -8.119751930236816
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.8189929127693176,
+      "puntuacion_reranking": -6.099089622497559
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s14",
+      "clasificacion": "publico",
+      "similitud": 0.8178675174713135,
+      "puntuacion_reranking": -8.547343254089355
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-REC-001_v1.0_s11",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "11",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-INT-002_v1.0_s2",
+      "doc_id": "POL-INT-002",
+      "version": "1.0",
+      "seccion": "2",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-REC-001_v1.0_s7_p2",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "7",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "No. Una campaña o publicidad publicada después de la compra no modifica de forma retroactiva el precio ni las condiciones de esa venta [F1] (POL-REC-001, sección 11); [F2] (POL-INT-002, sección 2). \n\nLa referencia comercial válida es la cotización, campaña o condición que fue confirmada al momento de realizar el pedido [F1] (POL-REC-001, sección 11).",
+  "tiempos_segundos": {
+    "recuperacion": 0.053,
+    "reranking": 4.354,
+    "generacion": 4.953,
+    "total": 9.362
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "5f0c322f-3d25-4828-8bad-22933029b9da",
+  "caso_id": "LEG-13",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Condiciones comerciales y calidad",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "No se aplica retroactivamente por su publicación posterior; vale la condición confirmada para ese pedido.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "11"
+    }
+  ],
+  "evaluacion": "aprobada",
+  "cita_sustentada": true,
+  "observaciones": "Descarta la aplicación retroactiva y mantiene la condición confirmada del pedido.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.264474+00:00"
+}

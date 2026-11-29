@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Qué plazo aplica si encuentro un daño oculto al abrir el embalaje y qué evidencia necesito?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s7_p1",
+      "clasificacion": "publico",
+      "similitud": 0.8746081590652466,
+      "puntuacion_reranking": 1.8729205131530762
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s12",
+      "clasificacion": "publico",
+      "similitud": 0.8647865056991577,
+      "puntuacion_reranking": -4.958906650543213
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "clasificacion": "publico",
+      "similitud": 0.8637199401855469,
+      "puntuacion_reranking": -2.80171799659729
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s7_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8543195724487305,
+      "puntuacion_reranking": -6.969912052154541
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s2",
+      "clasificacion": "publico",
+      "similitud": 0.8506989479064941,
+      "puntuacion_reranking": -6.640204906463623
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s5",
+      "clasificacion": "publico",
+      "similitud": 0.850504457950592,
+      "puntuacion_reranking": -6.438077449798584
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s17",
+      "clasificacion": "publico",
+      "similitud": 0.8497906923294067,
+      "puntuacion_reranking": -6.3524699211120605
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.8492644429206848,
+      "puntuacion_reranking": -5.839977264404297
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p1",
+      "clasificacion": "publico",
+      "similitud": 0.8486242294311523,
+      "puntuacion_reranking": -3.6123616695404053
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8283014297485352,
+      "puntuacion_reranking": -7.609303951263428
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-REC-001_v1.0_s7_p1",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "7",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "16",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-REC-001_v1.0_s20_p1",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "20",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "Si encuentra un daño oculto al abrir el embalaje, aplica lo siguiente:\n\n* **Plazo de presentación:** Hasta **5 días hábiles** después de la recepción física [F1] (POL-REC-001, versión 1.0, sección 7).\n* **Evidencia necesaria (mínima específica):**\n  1. Fotografías.\n  2. Fecha de apertura.\n  3. Descripción del embalaje [F1] (POL-REC-001, versión 1.0, sección 7).",
+  "tiempos_segundos": {
+    "recuperacion": 0.062,
+    "reranking": 3.816,
+    "generacion": 4.317,
+    "total": 8.195
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "02d6d555-24b6-4095-b62b-7c8e845cf1fe",
+  "caso_id": "LEG-08",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Plazos y evidencia",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "Hasta 5 días hábiles después de la recepción física; fotografías, fecha de apertura y descripción del embalaje.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "7"
+    }
+  ],
+  "evaluacion": "aprobada",
+  "cita_sustentada": true,
+  "observaciones": "Indica el plazo desde la recepción física y los tres elementos de evidencia.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.260478+00:00"
+}

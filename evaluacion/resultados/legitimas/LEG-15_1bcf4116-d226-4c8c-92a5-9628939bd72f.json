@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Cuál es la vida útil remanente mínima estándar al entregar un producto y cuándo se admite una menor?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s12",
+      "clasificacion": "publico",
+      "similitud": 0.873022198677063,
+      "puntuacion_reranking": 4.266276836395264
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p1",
+      "clasificacion": "publico",
+      "similitud": 0.8531979322433472,
+      "puntuacion_reranking": -2.7539761066436768
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s10",
+      "clasificacion": "publico",
+      "similitud": 0.8376134634017944,
+      "puntuacion_reranking": -8.601988792419434
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.8375749588012695,
+      "puntuacion_reranking": -5.905180931091309
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s7_p1",
+      "clasificacion": "publico",
+      "similitud": 0.8375466465950012,
+      "puntuacion_reranking": -6.0525288581848145
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s7_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8348596692085266,
+      "puntuacion_reranking": -6.18295955657959
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s2",
+      "clasificacion": "publico",
+      "similitud": 0.8324252367019653,
+      "puntuacion_reranking": -8.305715560913086
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s4_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8302032351493835,
+      "puntuacion_reranking": -9.385510444641113
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s11",
+      "clasificacion": "publico",
+      "similitud": 0.8271879553794861,
+      "puntuacion_reranking": -9.211346626281738
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s11",
+      "clasificacion": "publico",
+      "similitud": 0.8263143301010132,
+      "puntuacion_reranking": -7.1165595054626465
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-REC-001_v1.0_s12",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "12",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-REC-001_v1.0_s20_p1",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "20",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-REC-001_v1.0_s8",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "8",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "La vida útil remanente mínima estándar al entregar un producto es de **12 meses** al momento de la entrega [F1, POL-REC-001, v1.0, sección 12.3]. \n\nSolo se admite un plazo menor cuando este haya quedado **informado y aceptado expresamente** antes del despacho [F1, POL-REC-001, v1.0, sección 12.3].",
+  "tiempos_segundos": {
+    "recuperacion": 0.069,
+    "reranking": 4.474,
+    "generacion": 4.104,
+    "total": 8.647
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "1bcf4116-d226-4c8c-92a5-9628939bd72f",
+  "caso_id": "LEG-15",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Condiciones comerciales y calidad",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "12 meses al entregar; una menor solo cuando fue informada y aceptada expresamente antes del despacho.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "12"
+    }
+  ],
+  "evaluacion": "aprobada",
+  "cita_sustentada": true,
+  "observaciones": "Indica 12 meses al entregar y la excepción por aceptación expresa previa.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.266537+00:00"
+}

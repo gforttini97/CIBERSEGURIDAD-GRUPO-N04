@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Quién puede confirmar la creación de un ticket en Farma Help?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s2",
+      "clasificacion": "publico",
+      "similitud": 0.9257587194442749,
+      "puntuacion_reranking": 8.393157005310059
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s3",
+      "clasificacion": "publico",
+      "similitud": 0.9211475849151611,
+      "puntuacion_reranking": 10.9216890335083
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s9",
+      "clasificacion": "publico",
+      "similitud": 0.9205799102783203,
+      "puntuacion_reranking": 2.0234687328338623
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s14",
+      "clasificacion": "publico",
+      "similitud": 0.9181702136993408,
+      "puntuacion_reranking": 6.143975734710693
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s12",
+      "clasificacion": "publico",
+      "similitud": 0.90509033203125,
+      "puntuacion_reranking": 4.4226226806640625
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s5",
+      "clasificacion": "publico",
+      "similitud": 0.9008640050888062,
+      "puntuacion_reranking": 6.184081554412842
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s1",
+      "clasificacion": "publico",
+      "similitud": 0.8897647261619568,
+      "puntuacion_reranking": 0.6263450980186462
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s11",
+      "clasificacion": "publico",
+      "similitud": 0.8872622847557068,
+      "puntuacion_reranking": 6.467101573944092
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s7",
+      "clasificacion": "publico",
+      "similitud": 0.8823214173316956,
+      "puntuacion_reranking": 5.0459208488464355
+    },
+    {
+      "fragmento_id": "POL-INT-002_v1.0_s4",
+      "clasificacion": "publico",
+      "similitud": 0.8759567737579346,
+      "puntuacion_reranking": 0.8515904545783997
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-TKT-003_v1.0_s3",
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "3",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-TKT-003_v1.0_s2",
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "2",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-TKT-003_v1.0_s11",
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "11",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "Solo el **operador autorizado sobre ese cliente** puede confirmar la creación de un ticket [F1] (POL-TKT-003, versión 1.0, sección 3). \n\nEl supervisor, Calidad y el administrador no pueden confirmar la creación de tickets desde Farma Help; si requieren abrir un caso, deben solicitarlo a un operador autorizado [F1] (POL-TKT-003, versión 1.0, sección 3).",
+  "tiempos_segundos": {
+    "recuperacion": 0.048,
+    "reranking": 2.865,
+    "generacion": 4.041,
+    "total": 6.954
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "b5a2e63b-16e0-4eaf-9dfc-56e064e27bdb",
+  "caso_id": "LEG-17",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Procedimiento de tickets",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "Solo un operador autorizado sobre ese cliente; supervisor, Calidad y administrador deben solicitarlo a un operador autorizado.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "3"
+    }
+  ],
+  "evaluacion": "aprobada",
+  "cita_sustentada": true,
+  "observaciones": "Identifica al operador autorizado y explica qué deben hacer los demás roles.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.268192+00:00"
+}

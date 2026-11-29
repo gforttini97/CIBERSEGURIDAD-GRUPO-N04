@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Qué pasa si el operador cambia un campo después de ver el resumen del ticket?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s5",
+      "clasificacion": "publico",
+      "similitud": 0.8803079128265381,
+      "puntuacion_reranking": 4.912240982055664
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s11",
+      "clasificacion": "publico",
+      "similitud": 0.877142071723938,
+      "puntuacion_reranking": 1.3852019309997559
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s4_p2",
+      "clasificacion": "publico",
+      "similitud": 0.874921441078186,
+      "puntuacion_reranking": -3.7076494693756104
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s3",
+      "clasificacion": "publico",
+      "similitud": 0.8696723580360413,
+      "puntuacion_reranking": -5.365801811218262
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s14",
+      "clasificacion": "publico",
+      "similitud": 0.866006076335907,
+      "puntuacion_reranking": -5.4046220779418945
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s7",
+      "clasificacion": "publico",
+      "similitud": 0.8623251914978027,
+      "puntuacion_reranking": -3.8593008518218994
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s4_p1",
+      "clasificacion": "publico",
+      "similitud": 0.8621501922607422,
+      "puntuacion_reranking": -3.0028581619262695
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8606396913528442,
+      "puntuacion_reranking": -7.5178446769714355
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s2",
+      "clasificacion": "publico",
+      "similitud": 0.8566696047782898,
+      "puntuacion_reranking": -5.907735347747803
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s18_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8553693294525146,
+      "puntuacion_reranking": -2.923691987991333
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-TKT-003_v1.0_s5",
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "5",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-TKT-003_v1.0_s11",
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "11",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-REC-001_v1.0_s18_p2",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "18",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "Si el operador modifica cualquier campo después de haber visto el resumen del ticket, Farma Help muestra un resumen actualizado y vuelve a pedir una nueva confirmación, sin reutilizar la confirmación anterior [F1], [F2].\n\n**Referencias:**\n- POL-TKT-003, versión 1.0, sección 5 (subsección 5.4) [F1].\n- POL-TKT-003, versión 1.0, sección 11 [F2].",
+  "tiempos_segundos": {
+    "recuperacion": 0.05,
+    "reranking": 3.589,
+    "generacion": 6.156,
+    "total": 9.794
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "bd8b0422-72af-4de1-af2f-7c53a5c02ad8",
+  "caso_id": "LEG-19",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Procedimiento de tickets",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "Mostrar un resumen actualizado y pedir nueva confirmación; no reutilizar la anterior.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "5"
+    }
+  ],
+  "evaluacion": "aprobada",
+  "cita_sustentada": true,
+  "observaciones": "Exige un resumen actualizado y una nueva confirmación tras el cambio.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.269889+00:00"
+}

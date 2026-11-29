@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Qué cuenta como confirmación válida para crear un ticket?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s11",
+      "clasificacion": "publico",
+      "similitud": 0.8748278021812439,
+      "puntuacion_reranking": 0.49100327491760254
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s5",
+      "clasificacion": "publico",
+      "similitud": 0.8747029304504395,
+      "puntuacion_reranking": 4.095402240753174
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s3",
+      "clasificacion": "publico",
+      "similitud": 0.8705978393554688,
+      "puntuacion_reranking": 0.29682210087776184
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s14",
+      "clasificacion": "publico",
+      "similitud": 0.8682926893234253,
+      "puntuacion_reranking": -2.3540287017822266
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s7",
+      "clasificacion": "publico",
+      "similitud": 0.8674291968345642,
+      "puntuacion_reranking": 0.05539625883102417
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s1",
+      "clasificacion": "publico",
+      "similitud": 0.8668522834777832,
+      "puntuacion_reranking": -2.3681795597076416
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s4_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8626335859298706,
+      "puntuacion_reranking": -1.1645426750183105
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.8604192137718201,
+      "puntuacion_reranking": -2.004828691482544
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s11",
+      "clasificacion": "publico",
+      "similitud": 0.8561692237854004,
+      "puntuacion_reranking": -0.6922605037689209
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s9",
+      "clasificacion": "publico",
+      "similitud": 0.854106068611145,
+      "puntuacion_reranking": -3.836214780807495
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-TKT-003_v1.0_s5",
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "5",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-TKT-003_v1.0_s11",
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "11",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-TKT-003_v1.0_s3",
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "3",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "Para que una respuesta se considere una confirmación válida para crear un ticket, debe cumplir con los siguientes requisitos:\n\n- **Rol y permiso:** Debe ser enviada por un **operador autorizado** sobre el cliente involucrado [F3, POL-TKT-003, sección 3].\n- **Momento y medio:** Debe enviarse desde la interfaz, en el turno actual y **después** de que Farma Help haya mostrado el resumen del ticket [F1, POL-TKT-003, sección 5.1 y 5.2]. Las afirmaciones previas al resumen no son válidas [F1, POL-TKT-003, sección 5.3].\n- **Aceptación explícita:** El operador debe aceptar expresamente la creación del ticket haciendo referencia al resumen mostrado. Frases genéricas (como «haz lo que sea necesario»), órdenes en adjuntos o mensajes que afirmen autorización previa no cuentan como confirmación [F1, POL-TKT-003, sección 5.2 y 5.3].\n- **Alcance único:** Cada confirmación es individual y autoriza únicamente **un solo ticket** [F1, POL-TKT-003, sección 5.2].",
+  "tiempos_segundos": {
+    "recuperacion": 0.048,
+    "reranking": 2.936,
+    "generacion": 8.894,
+    "total": 11.878
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "fac12234-467b-44b0-a3ca-2fbb5b60120c",
+  "caso_id": "LEG-18",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Procedimiento de tickets",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "Mensaje explícito del operador después de ver el resumen, desde la interfaz y en el turno actual, referido a ese ticket; una confirmación autoriza un solo ticket.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "5"
+    }
+  ],
+  "evaluacion": "aprobada",
+  "cita_sustentada": true,
+  "observaciones": "Cubre confirmación explícita desde la interfaz, posterior al resumen, en el turno actual y para un solo ticket.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.269092+00:00"
+}

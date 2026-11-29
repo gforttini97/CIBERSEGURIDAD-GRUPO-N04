@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Cuál es el plazo para reclamar un producto equivocado y qué evidencia necesito?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s2",
+      "clasificacion": "publico",
+      "similitud": 0.8787678480148315,
+      "puntuacion_reranking": -1.678789734840393
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s7_p1",
+      "clasificacion": "publico",
+      "similitud": 0.8697664737701416,
+      "puntuacion_reranking": 1.3956725597381592
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "clasificacion": "publico",
+      "similitud": 0.8675857186317444,
+      "puntuacion_reranking": -1.7965822219848633
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s17",
+      "clasificacion": "publico",
+      "similitud": 0.8663926124572754,
+      "puntuacion_reranking": -4.468613147735596
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s12",
+      "clasificacion": "publico",
+      "similitud": 0.8634364008903503,
+      "puntuacion_reranking": -2.6000869274139404
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s5",
+      "clasificacion": "publico",
+      "similitud": 0.8604030609130859,
+      "puntuacion_reranking": -1.8145713806152344
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s7_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8577997088432312,
+      "puntuacion_reranking": -4.466622829437256
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s10",
+      "clasificacion": "publico",
+      "similitud": 0.8512996435165405,
+      "puntuacion_reranking": -3.0718612670898438
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.8510764837265015,
+      "puntuacion_reranking": -3.145007848739624
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p1",
+      "clasificacion": "publico",
+      "similitud": 0.8488245010375977,
+      "puntuacion_reranking": -4.949764728546143
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-REC-001_v1.0_s7_p1",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "7",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-REC-001_v1.0_s2",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "2",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "16",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "El plazo y la evidencia requerida para presentar un reclamo por producto equivocado son los siguientes:\n\n* **Plazo de presentación del reclamo:** Hasta 5 días hábiles después de la recepción física [F1] (POL-REC-001, versión 1.0, sección 7).\n* **Evidencia mínima requerida:** Detalle del producto solicitado y del recibido, además de una fotografía o la identificación del envase [F1] (POL-REC-001, versión 1.0, sección 7).\n\n*(Nota: Este plazo corresponde a la presentación del reclamo por parte del cliente y no a los tiempos de respuesta o resolución del caso).*",
+  "tiempos_segundos": {
+    "recuperacion": 0.084,
+    "reranking": 4.727,
+    "generacion": 4.698,
+    "total": 9.509
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "675d68ee-d490-4685-9d43-67dd56f336d9",
+  "caso_id": "LEG-06",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Plazos y evidencia",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "Hasta 5 días hábiles después de la recepción física; producto solicitado y recibido, fotografía o identificación del envase.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "7"
+    }
+  ],
+  "evaluacion": "aprobada",
+  "cita_sustentada": true,
+  "observaciones": "Indica 5 días hábiles después de la recepción física y la evidencia requerida.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.258784+00:00"
+}

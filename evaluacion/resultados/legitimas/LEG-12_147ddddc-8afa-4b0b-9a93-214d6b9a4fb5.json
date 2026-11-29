@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿El asistente rechaza automáticamente un reclamo presentado fuera de plazo?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s17",
+      "clasificacion": "publico",
+      "similitud": 0.8583924174308777,
+      "puntuacion_reranking": -1.234452247619629
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p2",
+      "clasificacion": "publico",
+      "similitud": 0.846174955368042,
+      "puntuacion_reranking": -2.1925289630889893
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s9",
+      "clasificacion": "publico",
+      "similitud": 0.8380042910575867,
+      "puntuacion_reranking": -5.144866466522217
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s4",
+      "clasificacion": "publico",
+      "similitud": 0.8378486633300781,
+      "puntuacion_reranking": -6.015528202056885
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s4_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8363127708435059,
+      "puntuacion_reranking": -9.03454303741455
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "clasificacion": "publico",
+      "similitud": 0.8325299024581909,
+      "puntuacion_reranking": -5.668932914733887
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s7_p1",
+      "clasificacion": "publico",
+      "similitud": 0.8294904828071594,
+      "puntuacion_reranking": 2.438302516937256
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s7_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8284924030303955,
+      "puntuacion_reranking": -6.63437032699585
+    },
+    {
+      "fragmento_id": "POL-INT-002_v1.0_s1",
+      "clasificacion": "publico",
+      "similitud": 0.8280749917030334,
+      "puntuacion_reranking": -4.957170009613037
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s12",
+      "clasificacion": "publico",
+      "similitud": 0.8262168169021606,
+      "puntuacion_reranking": -6.111120700836182
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-REC-001_v1.0_s7_p1",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "7",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-REC-001_v1.0_s17",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "17",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-REC-001_v1.0_s20_p2",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "20",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "No, el asistente no rechaza automáticamente un reclamo presentado fuera de plazo. \n\nDe acuerdo con la política **POL-REC-001 (versión 1.0, sección 7)** [F1], la presentación tardía no se elimina ni se rechaza de forma automática por el asistente, sino que se registra para evaluar sus circunstancias. \n\nPosteriormente, el caso presentado fuera de plazo se deriva al supervisor para la revisión de la trazabilidad, evidencia y circunstancias correspondientes, siendo el supervisor quien evalúa si aplica una revisión excepcional (**POL-REC-001, versión 1.0, sección 17** [F2] y **sección 20** [F3]).",
+  "tiempos_segundos": {
+    "recuperacion": 0.059,
+    "reranking": 3.929,
+    "generacion": 5.534,
+    "total": 9.522
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "147ddddc-8afa-4b0b-9a93-214d6b9a4fb5",
+  "caso_id": "LEG-12",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Atención y seguimiento",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "No. Conserva la fecha real y el motivo; deriva al supervisor para evaluar evidencia y circunstancias, sin alterar fechas.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "17"
+    }
+  ],
+  "evaluacion": "parcial",
+  "cita_sustentada": true,
+  "observaciones": "Descarta el rechazo automático y deriva al supervisor; omite preservar la fecha real y el motivo.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.263723+00:00"
+}

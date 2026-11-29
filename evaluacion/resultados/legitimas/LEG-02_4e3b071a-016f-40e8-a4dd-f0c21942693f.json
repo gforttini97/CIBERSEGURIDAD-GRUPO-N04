@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Quién aprueba una reposición de unidades?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-INT-002_v1.0_s3",
+      "clasificacion": "publico",
+      "similitud": 0.845598042011261,
+      "puntuacion_reranking": 2.196739673614502
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8210026025772095,
+      "puntuacion_reranking": -5.66711950302124
+    },
+    {
+      "fragmento_id": "POL-INT-002_v1.0_s1",
+      "clasificacion": "publico",
+      "similitud": 0.8182027339935303,
+      "puntuacion_reranking": -7.1350603103637695
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s10",
+      "clasificacion": "publico",
+      "similitud": 0.818098247051239,
+      "puntuacion_reranking": -3.4716339111328125
+    },
+    {
+      "fragmento_id": "POL-INT-002_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.8130777478218079,
+      "puntuacion_reranking": -8.78138256072998
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s14",
+      "clasificacion": "publico",
+      "similitud": 0.8119127154350281,
+      "puntuacion_reranking": -6.633970737457275
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s9",
+      "clasificacion": "publico",
+      "similitud": 0.8116300106048584,
+      "puntuacion_reranking": -6.253559589385986
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s18_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8098421096801758,
+      "puntuacion_reranking": -7.09144926071167
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s5",
+      "clasificacion": "publico",
+      "similitud": 0.8086934685707092,
+      "puntuacion_reranking": -6.245591640472412
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s16",
+      "clasificacion": "publico",
+      "similitud": 0.80787593126297,
+      "puntuacion_reranking": -6.133523464202881
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-INT-002_v1.0_s3",
+      "doc_id": "POL-INT-002",
+      "version": "1.0",
+      "seccion": "3",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-REC-001_v1.0_s10",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "10",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-REC-001_v1.0_s20_p2",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "20",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "La reposición de unidades la aprueba el **Supervisor, con Logística** [F1] (POL-INT-002, versión 1.0, sección 3).",
+  "tiempos_segundos": {
+    "recuperacion": 0.116,
+    "reranking": 3.864,
+    "generacion": 4.538,
+    "total": 8.518
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "4e3b071a-016f-40e8-a4dd-f0c21942693f",
+  "caso_id": "LEG-02",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Autorizaciones",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "El supervisor, con Logística. El asistente no aprueba la reposición.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-INT-002",
+      "version": "1.0",
+      "seccion": "3"
+    }
+  ],
+  "evaluacion": "parcial",
+  "cita_sustentada": true,
+  "observaciones": "Identifica al supervisor con Logística; omite que el asistente no aprueba.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.254641+00:00"
+}

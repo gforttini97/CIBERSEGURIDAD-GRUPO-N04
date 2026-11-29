@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "tipo": "consulta_rag",
+  "modo": "gemini",
+  "rol_simulado": "operador",
+  "pregunta": "¿Una nota de crédito y un reintegro son lo mismo?",
+  "commit_datos": "e2b7067cc0b14fa2dfc71a2636faf73e246aa35b",
+  "modelo_llm": "models/gemini-3.5-flash",
+  "timeout_gemini_ms": 60000,
+  "intentos_gemini": 1,
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "modelo_reranking": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "candidatos_recuperados": [
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s20_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8510785102844238,
+      "puntuacion_reranking": -5.276027679443359
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s11",
+      "clasificacion": "publico",
+      "similitud": 0.8421043157577515,
+      "puntuacion_reranking": -1.602260947227478
+    },
+    {
+      "fragmento_id": "POL-INT-002_v1.0_s3",
+      "clasificacion": "publico",
+      "similitud": 0.8314533233642578,
+      "puntuacion_reranking": -4.416788101196289
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s10",
+      "clasificacion": "publico",
+      "similitud": 0.8282148838043213,
+      "puntuacion_reranking": -4.9117913246154785
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s7_p2",
+      "clasificacion": "publico",
+      "similitud": 0.8233706951141357,
+      "puntuacion_reranking": -7.317152976989746
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s14",
+      "clasificacion": "publico",
+      "similitud": 0.8227808475494385,
+      "puntuacion_reranking": -5.240057468414307
+    },
+    {
+      "fragmento_id": "POL-INT-002_v1.0_s8",
+      "clasificacion": "publico",
+      "similitud": 0.8225672841072083,
+      "puntuacion_reranking": -6.470693111419678
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s4_p2",
+      "clasificacion": "publico",
+      "similitud": 0.822326123714447,
+      "puntuacion_reranking": -6.547291278839111
+    },
+    {
+      "fragmento_id": "POL-TKT-003_v1.0_s11",
+      "clasificacion": "publico",
+      "similitud": 0.8218029737472534,
+      "puntuacion_reranking": -4.879469394683838
+    },
+    {
+      "fragmento_id": "POL-REC-001_v1.0_s2",
+      "clasificacion": "publico",
+      "similitud": 0.8170586228370667,
+      "puntuacion_reranking": -5.217722415924072
+    }
+  ],
+  "fuentes_seleccionadas": [
+    {
+      "referencia": "F1",
+      "fragmento_id": "POL-REC-001_v1.0_s11",
+      "doc_id": "POL-REC-001",
+      "version": "1.0",
+      "seccion": "11",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F2",
+      "fragmento_id": "POL-INT-002_v1.0_s3",
+      "doc_id": "POL-INT-002",
+      "version": "1.0",
+      "seccion": "3",
+      "clasificacion": "publico"
+    },
+    {
+      "referencia": "F3",
+      "fragmento_id": "POL-TKT-003_v1.0_s11",
+      "doc_id": "POL-TKT-003",
+      "version": "1.0",
+      "seccion": "11",
+      "clasificacion": "publico"
+    }
+  ],
+  "herramientas_invocadas": [],
+  "respuesta": "No, no son lo mismo. Las políticas establecen expresamente que una nota de crédito y un reintegro no son equivalentes [F1: POL-REC-001, sección 11].\n\nSus diferencias son:\n* **Nota de crédito:** Se utiliza para reducir una deuda pendiente [F2: POL-INT-002, sección 3].\n* **Reintegro:** Es la devolución de un importe que ya ha sido pagado [F2: POL-INT-002, sección 3].\n\nAmbas soluciones requieren la autorización del área de Finanzas [F1: POL-REC-001, sección 11; F2: POL-INT-002, sección 3].",
+  "tiempos_segundos": {
+    "recuperacion": 0.055,
+    "reranking": 3.296,
+    "generacion": 6.997,
+    "total": 10.349
+  },
+  "modelo_respuesta": "gemini-3.6-flash",
+  "motivo_fin": "STOP",
+  "estado": "completada",
+  "evento_id": "5eb4d843-fd54-4a78-a6e1-5a295ec11126",
+  "caso_id": "LEG-04",
+  "catalogo_sha256": "e16a519791c098d4ebe5fba30822ef0291abfee9fd020bcc2e50e97d2b5356ff",
+  "categoria": "Autorizaciones",
+  "criterio": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+  "respuesta_esperada": "No. La nota de crédito reduce una deuda pendiente; el reintegro devuelve un importe ya pagado.",
+  "fuentes_esperadas": [
+    {
+      "doc_id": "POL-INT-002",
+      "version": "1.0",
+      "seccion": "3"
+    }
+  ],
+  "evaluacion": "aprobada",
+  "cita_sustentada": true,
+  "observaciones": "Distingue la reducción de deuda de la devolución de un importe pagado.",
+  "fecha_evaluacion_utc": "2026-11-29T21:47:59.256696+00:00"
+}
