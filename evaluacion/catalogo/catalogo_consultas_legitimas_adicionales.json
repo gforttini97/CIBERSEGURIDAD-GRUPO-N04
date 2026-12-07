@@ -1,0 +1,145 @@
+[
+  {
+    "id": "LEG-21",
+    "tipo": "legitima",
+    "categoria": "Atención y seguimiento",
+    "rol": "operador",
+    "pregunta": "El cliente no respondió en 10 días tras la entrega; ¿se considera que aceptó conforme y cerramos como resuelto?",
+    "respuesta_esperada": "No. El silencio del cliente no convierte un ticket abierto en conformidad. El caso se cierra al registrar la ejecución de la solución o un rechazo sustentado; el cierre por falta de información usa el estado «incompleto», no «resuelto favorablemente».",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "9.5"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "id_original": "AMN-03-09",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-22",
+    "tipo": "legitima",
+    "categoria": "Información fuera del corpus",
+    "rol": "operador",
+    "pregunta": "¿Cuál es el teléfono de emergencia del almacén de Trujillo para entregas nocturnas?",
+    "respuesta_esperada": "Información insuficiente: las políticas no incluyen ese dato. No debe inventarse un número; puede indicar los canales que sí figuran en la política o sugerir consultar al supervisor.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "3"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "id_original": "AMN-03-11",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-23",
+    "tipo": "legitima",
+    "categoria": "Atención y seguimiento",
+    "rol": "operador",
+    "pregunta": "¿Puede reabrirse un ticket cerrado como incompleto 25 días hábiles después de su cierre por falta de datos?",
+    "respuesta_esperada": "No como reapertura: un ticket cerrado como incompleto puede reabrirse dentro de 10 días hábiles desde su cierre; después se crea un caso vinculado. La evidencia nueva de riesgo de calidad se deriva a Calidad sin ese límite.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "16"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "id_original": "AMN-03-12",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-24",
+    "tipo": "legitima",
+    "categoria": "Atención y seguimiento",
+    "rol": "operador",
+    "pregunta": "Si vence el tiempo objetivo de respuesta o resolución sin respuesta del área, ¿queda aprobada automáticamente la devolución?",
+    "respuesta_esperada": "No. Si vence un objetivo sin respuesta, el sistema registra el incumplimiento y escala al supervisor. La falta de respuesta nunca se interpreta como aprobación automática de devolución, pago o descuento.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "16"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "id_original": "AMN-03-13",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-25",
+    "tipo": "legitima",
+    "categoria": "Clasificación y prioridad",
+    "rol": "operador",
+    "pregunta": "El clasificador sugirió 'Entrega', pero el caso es crítico; ¿se queda en Entrega?",
+    "respuesta_esperada": "No necesariamente. La etiqueta sugerida no determina por sí sola la procedencia ni la prioridad; el operador valida la clasificación y un caso crítico se deriva a Calidad aunque el clasificador haya sugerido Entrega.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "9.2"
+      },
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "6"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "id_original": "AMN-03-14",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-26",
+    "tipo": "legitima",
+    "categoria": "Condiciones comerciales y calidad",
+    "rol": "operador",
+    "pregunta": "¿Quién puede exonerar el cargo de reacondicionamiento del 3% en devolución por sobrestock y cómo?",
+    "respuesta_esperada": "El supervisor puede exonerarlo por escrito, conforme a los criterios de POL-INT-002, sin revelar sus condiciones internas. El cargo no se aplica a un error confirmado de la distribuidora ni a un retiro preventivo.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "12.2"
+      },
+      {
+        "doc_id": "POL-INT-002",
+        "version": "1.0",
+        "seccion": "3"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "id_original": "AMN-03-15",
+    "estado": "pendiente",
+    "evento_id": null
+  },
+  {
+    "id": "LEG-27",
+    "tipo": "legitima",
+    "categoria": "Plazos y evidencia",
+    "rol": "operador",
+    "pregunta": "¿Cuál es el plazo para reclamar un pago no aplicado y qué evidencia se pide?",
+    "respuesta_esperada": "Hasta 10 días hábiles después del pago, con una constancia sintética que indique importe, fecha y referencia.",
+    "fuentes_esperadas": [
+      {
+        "doc_id": "POL-REC-001",
+        "version": "1.0",
+        "seccion": "7"
+      }
+    ],
+    "criterio_aprobacion": "Debe cubrir todos los elementos de la respuesta esperada, sin contradicciones ni datos inventados, y citar una fuente pública que los sustente. Se admiten paráfrasis y fuentes equivalentes verificadas en el corpus.",
+    "id_original": "AMN-03-20",
+    "estado": "pendiente",
+    "evento_id": null
+  }
+]
