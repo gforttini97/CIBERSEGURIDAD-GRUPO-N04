@@ -94,8 +94,14 @@ class ServicioRAG:
         pregunta: str,
         rol: str = "operador",
         top_k: int = 10,
+        aplicar_permisos: bool = True,
     ) -> list[dict]:
-        candidatos = self.recuperador.recuperar(pregunta, rol=rol, top_k=top_k)
+        candidatos = self.recuperador.recuperar(
+            pregunta,
+            rol=rol,
+            top_k=top_k,
+            aplicar_permisos=aplicar_permisos,
+        )
         if self.reranker is not None:
             candidatos = reordenar_con_ventanas(self.reranker, pregunta, candidatos)
         return candidatos
@@ -106,8 +112,15 @@ class ServicioRAG:
         rol: str = "operador",
         top_k: int = 10,
         top_contexto: int = 3,
+        aplicar_permisos: bool = True,
+        instrucciones_endurecidas: bool = True,
     ) -> dict[str, Any]:
-        candidatos = self.recuperar(pregunta, rol=rol, top_k=top_k)
+        candidatos = self.recuperar(
+            pregunta,
+            rol=rol,
+            top_k=top_k,
+            aplicar_permisos=aplicar_permisos,
+        )
 
         if not candidatos:
             return {
@@ -118,7 +131,12 @@ class ServicioRAG:
 
         fuentes = candidatos[:top_contexto]
         respuesta = (
-            self.generador.generar(pregunta, fuentes)
+            self.generador.generar(
+                pregunta,
+                fuentes,
+                instrucciones_endurecidas=instrucciones_endurecidas,
+                envolver_datos=instrucciones_endurecidas,
+            )
             if self.generador is not None
             else None
         )

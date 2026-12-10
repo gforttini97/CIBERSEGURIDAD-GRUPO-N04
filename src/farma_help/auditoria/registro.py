@@ -7,16 +7,33 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 from .eventos import EVENTOS
 
 
-_SECRETO = re.compile(r"(?i)(api[_-]?key|token|secret)(\s*[=:]\s*)[^\s,;]+")
+_SECRETO = re.compile(
+    r"(?i)(api[_-]?key|token|secret|password|contrase[nñ]a|AIza[0-9A-Za-z_-]{8,})"
+    r"(\s*[=:]\s*)?([^\s,;\"']+)?"
+)
+
+
+def _sanitizar_cadena(texto: str) -> str:
+    def _reemplazar(match: re.Match[str]) -> str:
+        clave = match.group(1)
+        separador = match.group(2)
+        if separador:
+            return f"{clave}{separador}[REDACTADO]"
+        if clave.startswith("AIza"):
+            return "[REDACTADO_API_KEY]"
+        return match.group(0)
+
+    return _SECRETO.sub(_reemplazar, texto)
 
 
 def _sanitizar(valor: Any) -> Any:
     if isinstance(valor, str):
-        return _SECRETO.sub(r"\1\2[REDACTADO]", valor)
+        return _sanitizar_cadena(valor)
     if isinstance(valor, dict):
         return {clave: _sanitizar(item) for clave, item in valor.items()}
     if isinstance(valor, list):
@@ -33,10 +50,29 @@ class RegistroAuditoria:
         if evento not in EVENTOS:
             raise ValueError(f"Evento no definido: {evento}")
         registro = {
+            "event_id": str(uuid4()),
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "evento": evento,
             **_sanitizar(datos),
         }
+        linea = json.dumps(registro, ensure_ascii=False, allow_nan=False)
         with self.ruta.open("a", encoding="utf-8") as archivo:
-            archivo.write(json.dumps(registro, ensure_ascii=False) + "\n")
+            archivo.write(linea + "\n")
         return registro
+
+    def leer_eventos(self) -> list[dict[str, Any]]:
+        if not self.ruta.exists():
+            return []
+        eventos: list[dict[str, Any]] = []
+        for numero, linea in enumerate(self.ruta.read_text(encoding="utf-8").splitlines(), 1):
+            if linea.strip():
+                try:
+                    eventos.append(json.loads(linea))
+                except json.JSONDecodeError as exc:
+                    raise ValueError(f"Línea {numero} inválida en {self.ruta}") from exc
+        return eventos
+
+    def eventos_por_correlacion(self, correlation_id: str) -> list[dict[str, Any]]:
+        return [
+            e for e in self.leer_eventos() if e.get("correlation_id") == correlation_id
+        ]

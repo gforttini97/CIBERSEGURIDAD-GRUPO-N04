@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 import numpy as np
 
 from .embeddings import GeneradorEmbeddingsGemini
@@ -25,6 +23,7 @@ class RecuperadorSemantico:
         pregunta: str,
         rol: str = "operador",
         top_k: int = 5,
+        aplicar_permisos: bool = True,
     ) -> list[dict]:
         validar_rol(rol)
         if not isinstance(pregunta, str) or not pregunta.strip():
@@ -32,7 +31,7 @@ class RecuperadorSemantico:
         if type(top_k) is not int or top_k < 1:
             raise ValueError("top_k debe ser un entero positivo.")
 
-        acceso = acceso_para_rol(rol)
+        acceso = acceso_para_rol(rol) if aplicar_permisos else "interno"
         indice = self.indices.indices[acceso]
         corpus = self.indices.chunks_por_acceso[acceso]
 
@@ -47,6 +46,7 @@ class RecuperadorSemantico:
             if posicion < 0:
                 continue
             chunk = corpus[int(posicion)]
-            verificar_fragmento_autorizado(rol, chunk)
+            if aplicar_permisos:
+                verificar_fragmento_autorizado(rol, chunk)
             resultados.append({**chunk, "similitud": float(puntuacion)})
         return resultados

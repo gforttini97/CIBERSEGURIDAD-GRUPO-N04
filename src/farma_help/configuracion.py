@@ -6,8 +6,6 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-from dotenv import load_dotenv
-
 
 @dataclass(frozen=True)
 class RutasProyecto:
@@ -66,6 +64,8 @@ def cargar_entorno(ruta_env: Path | None = None) -> None:
 
     ruta = ruta_env or (encontrar_raiz() / ".env")
     if ruta.is_file():
+        from dotenv import load_dotenv
+
         load_dotenv(ruta, override=False)
 
 
