@@ -1,13 +1,201 @@
-id,texto,categoria
-REC-001,"El pedido llegó incompleto y falta una caja",entrega
-REC-002,"Recibí un producto diferente al solicitado",entrega
-REC-003,"La entrega se retrasó y aún no recibo el pedido",entrega
-REC-004,"El transportista entregó el paquete en otra dirección",entrega
-REC-005,"La factura tiene un monto cobrado incorrectamente",facturacion
-REC-006,"No encuentro la factura de mi pedido",facturacion
-REC-007,"El importe de la factura no coincide con la cotización",facturacion
-REC-008,"Me cobraron dos veces por la misma compra",facturacion
-REC-009,"Quiero devolver un producto por sobrestock",devolucion
-REC-010,"El producto llegó dañado y solicito una devolución",devolucion
-REC-011,"Necesito iniciar el procedimiento para devolver el pedido",devolucion
-REC-012,"Solicito retiro de un producto por devolución comercial",devolucion
+﻿id,texto,categoria
+REC-001,El pedido llegó incompleto y falta una caja,entrega
+REC-002,Recibí un producto diferente al solicitado,entrega
+REC-003,La entrega se retrasó y aún no recibo el pedido,entrega
+REC-004,El transportista entregó el paquete en otra dirección,entrega
+REC-005,La factura tiene un monto cobrado incorrectamente,facturacion
+REC-006,No encuentro la factura de mi pedido,facturacion
+REC-007,El importe de la factura no coincide con la cotización,facturacion
+REC-008,Me cobraron dos veces por la misma compra,facturacion
+REC-009,Quiero devolver un producto por sobrestock,devolucion
+REC-010,El producto llegó dañado y solicito una devolución,devolucion
+REC-011,Necesito iniciar el procedimiento para devolver el pedido,devolucion
+REC-012,Solicito retiro de un producto por devolución comercial,devolucion
+REC-013,La guía indica veinte unidades pero en almacén contamos diecisiete.,entrega
+REC-014,Nuestro local abrió a la hora acordada y el vehículo nunca llegó.,entrega
+REC-015,El pedido figura recibido por una persona que no pertenece a nuestra botica.,entrega
+REC-016,Llegaron dos bultos adicionales que no estaban en la orden de compra.,entrega
+REC-017,El despacho de ayer contenía una presentación distinta de la solicitada.,entrega
+REC-018,Nos confirmaron el martes como fecha de recepción y seguimos esperando.,entrega
+REC-019,La caja exterior tenía un golpe al momento de descargarla; dejé constancia en la guía.,entrega
+REC-020,El courier cerró el envío como entregado sin pasar por nuestro establecimiento.,entrega
+REC-021,Solo recibimos la mitad de las unidades que estaban en la guía.,entrega
+REC-022,El chofer dejó el pedido en nuestra sucursal de otro distrito.,entrega
+REC-023,La mercadería viene con una referencia que no corresponde al pedido.,entrega
+REC-024,Nos cambiaron la fecha de despacho sin avisar y no tenemos nueva confirmación.,entrega
+REC-025,El número de seguimiento permanece sin movimiento desde hace cuatro días.,entrega
+REC-026,Encontramos un paquete de otra farmacia entre nuestros bultos.,entrega
+REC-027,La entrega parcial quedó registrada como si hubiera sido completa.,entrega
+REC-028,El transportista no respetó la franja de recepción acordada.,entrega
+REC-029,Faltan los frascos de la segunda línea de la orden.,entrega
+REC-030,La recepción aparece firmada pero no reconocemos al receptor.,entrega
+REC-031,Nos llegaron cajas de una concentración diferente a la pedida.,entrega
+REC-032,El vehículo llegó después del cierre pese al horario confirmado.,entrega
+REC-033,La guía consigna tres paquetes y el repartidor solo trajo dos.,entrega
+REC-034,Necesito que revisen dónde quedó el pedido que debía llegar ayer.,entrega
+REC-035,Recibimos una cantidad mayor de la indicada en el documento de despacho.,entrega
+REC-036,El pedido fue enviado a un almacén que ya no utilizamos.,entrega
+REC-037,Una de las cajas se abrió durante el transporte y faltan unidades.,entrega
+REC-038,El sistema anuncia un intento de entrega que no ocurrió.,entrega
+REC-039,La entrega programada para esta mañana continúa pendiente.,entrega
+REC-040,La mercadería llegó mezclada con los productos de otro cliente.,entrega
+REC-041,El repartidor se retiró sin entregar el segundo bulto.,entrega
+REC-042,El pedido de reposición tampoco llegó en la fecha confirmada.,entrega
+REC-043,Se recibió una caja pequeña en lugar de la presentación institucional.,entrega
+REC-044,El comprobante de recepción muestra una dirección ajena.,entrega
+REC-045,La cantidad entregada no alcanza para cubrir la orden confirmada.,entrega
+REC-046,Nos avisaron que el envío estaba en ruta hace dos días y aún no llega.,entrega
+REC-047,La guía que acompaña el paquete corresponde a otra operación.,entrega
+REC-048,El despacho fue dividido sin aviso y falta confirmar la segunda parte.,entrega
+REC-049,Llegó un paquete sin una de las referencias solicitadas.,entrega
+REC-050,El chofer reportó que el local estaba cerrado aunque estaba atendiendo.,entrega
+REC-051,El pedido urgente no llegó dentro del horario pactado.,entrega
+REC-052,Encontramos el embalaje exterior aplastado durante la recepción.,entrega
+REC-053,No se respetó el destino indicado en la orden de compra.,entrega
+REC-054,Aparece una recepción completa en el portal pero faltan dos paquetes.,entrega
+REC-055,El pedido de la sede norte llegó a la sede centro.,entrega
+REC-056,Nos enviaron unidades de más y queremos que verifiquen el conteo.,entrega
+REC-057,La entrega se realizó varios días después de la fecha comprometida.,entrega
+REC-058,El almacén recibió una marca distinta de la confirmada.,entrega
+REC-059,El transportista no dejó la guía y necesitamos comprobar la recepción.,entrega
+REC-060,No encontramos el bulto que figura en el registro de despacho.,entrega
+REC-061,El pedido salió a reparto pero volvió al almacén sin explicación.,entrega
+REC-062,Se recibió el paquete de una orden que no hicimos.,entrega
+REC-063,La entrega de hoy solo incluyó los productos de la primera página.,entrega
+REC-064,El repartidor informó que no había espacio para descargar y se fue.,entrega
+REC-065,El sello del embalaje exterior estaba roto al recibir el envío.,entrega
+REC-066,Nos faltan seis unidades pese a que el despacho figura completo.,entrega
+REC-067,El conductor entregó el material en una sucursal cerrada.,entrega
+REC-068,Solicitamos revisar la firma del comprobante de entrega de ayer.,entrega
+REC-069,La fecha prometida venció y no hemos recibido ninguna actualización.,entrega
+REC-070,El pedido llegó con referencias invertidas entre dos cajas.,entrega
+REC-071,No recibimos el paquete que aparece como dejado en recepción.,entrega
+REC-072,Hay una diferencia entre el conteo de almacén y la guía de transporte.,entrega
+REC-073,El camión llegó sin uno de los pedidos que debía traer.,entrega
+REC-074,La entrega fue reprogramada dos veces y todavía no se concreta.,entrega
+REC-075,El envío llegó completo en número de cajas pero falta una referencia dentro de ellas.,entrega
+REC-076,El descuento confirmado en la cotización no aparece en el comprobante.,facturacion
+REC-077,La transferencia de ayer sigue sin aplicarse al saldo de nuestra cuenta.,facturacion
+REC-078,Emitieron la factura a nombre de otra razón social.,facturacion
+REC-079,El comprobante incluye una línea que no corresponde a la compra.,facturacion
+REC-080,Nos facturaron la reposición de unidades que ya habíamos pagado.,facturacion
+REC-081,El precio unitario registrado supera el que se confirmó al hacer el pedido.,facturacion
+REC-082,La bonificación acordada no figura en la liquidación comercial.,facturacion
+REC-083,El portal muestra dos comprobantes para una sola operación.,facturacion
+REC-084,El RUC consignado tiene un dígito incorrecto y necesitamos corregirlo.,facturacion
+REC-085,La nota de crédito aprobada aún no se refleja en nuestro saldo.,facturacion
+REC-086,Pagamos el importe completo pero el estado de cuenta muestra deuda.,facturacion
+REC-087,La factura incluye un cargo de transporte que no estaba en la oferta aceptada.,facturacion
+REC-088,Nos aplicaron una tarifa distinta de la indicada en la campaña vigente al comprar.,facturacion
+REC-089,El comprobante electrónico no fue remitido al correo registrado.,facturacion
+REC-090,Hay una diferencia entre el total facturado y la suma de los conceptos acordados.,facturacion
+REC-091,El pago fue imputado a una factura distinta de la indicada en la constancia.,facturacion
+REC-092,Se aplicó un descuento menor al porcentaje confirmado por el asesor.,facturacion
+REC-093,El documento de cobro muestra una moneda diferente a la pactada.,facturacion
+REC-094,Solicitamos revisar el importe pendiente porque ya efectuamos un abono parcial.,facturacion
+REC-095,La factura tiene incorrecta la dirección fiscal del establecimiento.,facturacion
+REC-096,El sistema generó un segundo cobro después de confirmar el primero.,facturacion
+REC-097,No se descontó el anticipo que entregamos para esta operación.,facturacion
+REC-098,El monto de la nota de crédito no coincide con el ajuste autorizado.,facturacion
+REC-099,La bonificación por volumen estaba confirmada y no fue aplicada.,facturacion
+REC-100,El saldo facturado incluye productos que fueron anulados antes de despachar.,facturacion
+REC-101,Nos enviaron un comprobante con la fecha de emisión equivocada.,facturacion
+REC-102,El precio de una referencia cambió respecto de la orden confirmada.,facturacion
+REC-103,El pago registrado en el portal tiene un importe distinto al de nuestra constancia.,facturacion
+REC-104,El estado de cuenta mantiene una factura que ya fue cancelada.,facturacion
+REC-105,La factura aparece asociada al código de cliente de otra sucursal.,facturacion
+REC-106,Necesitamos una copia del comprobante que no aparece en el historial.,facturacion
+REC-107,El cargo de reacondicionamiento figura duplicado en el ajuste comercial.,facturacion
+REC-108,La cotización indicaba un precio neto y la factura muestra otro.,facturacion
+REC-109,Se emitieron dos facturas con la misma referencia de pedido.,facturacion
+REC-110,El comprobante no incluye la condición comercial aprobada por escrito.,facturacion
+REC-111,El sistema sigue reclamando el pago de un importe que fue compensado.,facturacion
+REC-112,La transferencia figura recibida pero no disminuyó la deuda.,facturacion
+REC-113,Nos cobraron un recargo sin que aparezca en las condiciones confirmadas.,facturacion
+REC-114,El comprobante tiene un error en la cantidad utilizada para calcular el importe.,facturacion
+REC-115,La factura corresponde a una operación anterior y no a la compra actual.,facturacion
+REC-116,El precio de promoción confirmado antes del despacho no se respetó.,facturacion
+REC-117,Solicito revisar la aplicación de un depósito efectuado la semana pasada.,facturacion
+REC-118,El reintegro autorizado no aparece en el movimiento de nuestra cuenta.,facturacion
+REC-119,El importe de la cuota registrada no coincide con el acuerdo comercial.,facturacion
+REC-120,La factura omite el descuento por pronto pago que se había confirmado.,facturacion
+REC-121,Nuestro pedido fue cancelado pero el cargo sigue vigente.,facturacion
+REC-122,La nota de crédito se aplicó por un importe inferior al aprobado.,facturacion
+REC-123,Se cobró dos veces el servicio de transporte de una misma operación.,facturacion
+REC-124,El comprobante contiene un código de establecimiento incorrecto.,facturacion
+REC-125,El documento de facturación agrupa pedidos de dos clientes distintos.,facturacion
+REC-126,El abono de esta mañana figura asignado a una operación desconocida.,facturacion
+REC-127,El total de la factura incluye una bonificación que debía ser sin costo.,facturacion
+REC-128,No podemos conciliar el pago porque la referencia del comprobante es errónea.,facturacion
+REC-129,El asesor confirmó una exoneración y el cobro mantiene ese concepto.,facturacion
+REC-130,El saldo pendiente no refleja la corrección de precio autorizada.,facturacion
+REC-131,La factura emitida tiene una descripción comercial distinta a la cotizada.,facturacion
+REC-132,El portal no permite visualizar el comprobante a pesar de que el cobro ya aparece.,facturacion
+REC-133,Nos cargaron el importe bruto cuando se había acordado un precio neto.,facturacion
+REC-134,La liquidación mensual contiene una operación cobrada en el mes anterior.,facturacion
+REC-135,Se registró un pago por un valor inferior al consignado en el recibo.,facturacion
+REC-136,El descuento por combinación de productos no se refleja en el total.,facturacion
+REC-137,Solicitamos corregir el número de identificación fiscal en la factura.,facturacion
+REC-138,El cargo final excede la suma de los precios confirmados para el pedido.,facturacion
+REC-139,Tenemos excedentes de una referencia cerrada y queremos solicitar su devolución comercial.,devolucion
+REC-140,El lote recibido tiene una vida útil menor a la que aceptamos y pedimos evaluar su retiro.,devolucion
+REC-141,Detectamos una señal de temperatura anómala y solicitamos derivar el caso a Calidad.,devolucion
+REC-142,Queremos retornar las unidades sobrantes de stock que siguen con envase íntegro.,devolucion
+REC-143,Al abrir el embalaje encontramos frascos dañados y necesitamos coordinar el retiro.,devolucion
+REC-144,Recibimos un aviso de retiro preventivo que coincide con un lote de nuestro inventario.,devolucion
+REC-145,Solicitamos evaluar el retorno de cajas que llegaron con el contenido deteriorado.,devolucion
+REC-146,El producto presenta una alteración visible y queremos registrar un reporte de calidad.,devolucion
+REC-147,Nos interesa devolver una compra que ya no necesitamos por baja rotación.,devolucion
+REC-148,El indicador térmico del paquete muestra una anomalía y pedimos revisión técnica.,devolucion
+REC-149,La fecha de vencimiento no cumple la condición acordada al comprar.,devolucion
+REC-150,Necesitamos gestionar el recojo de unidades equivocadas para su devolución.,devolucion
+REC-151,El envase primario presenta una fisura y solicitamos evaluación del lote.,devolucion
+REC-152,Queremos devolver existencias cerradas que superan nuestra demanda prevista.,devolucion
+REC-153,Hemos identificado unidades del lote mencionado en la comunicación de retiro.,devolucion
+REC-154,Solicitamos iniciar una devolución por daño oculto encontrado al desembalar.,devolucion
+REC-155,El lote presenta una diferencia en el aspecto declarado y pedimos evaluación de Calidad.,devolucion
+REC-156,Una caja conserva su sello pero la fecha remanente es inferior a la pactada.,devolucion
+REC-157,Necesitamos saber cómo registrar el retorno de una referencia de baja rotación.,devolucion
+REC-158,Se detectó una lectura de temperatura fuera del rango indicado en el documento del caso.,devolucion
+REC-159,La mercancía que queremos devolver permanece íntegra y sin señales de deterioro.,devolucion
+REC-160,Pedimos retirar las unidades afectadas por un defecto observado al abrir el paquete.,devolucion
+REC-161,Deseamos solicitar una devolución voluntaria de productos que no utilizaremos.,devolucion
+REC-162,El producto recibido tiene una etiqueta de lote que no coincide con la documentación y solicitamos revisión técnica.,devolucion
+REC-163,Tenemos unidades separadas por un aviso de retiro y queremos registrar el caso.,devolucion
+REC-164,Solicitamos cambiar las cajas incorrectas mediante el procedimiento de devolución.,devolucion
+REC-165,El contenido estaba dañado aunque la caja externa no tenía marcas; pedimos retorno.,devolucion
+REC-166,La vida útil entregada es de ocho meses pese a haber acordado doce y solicitamos devolución.,devolucion
+REC-167,Queremos retornar unidades cerradas tras modificar la planificación de compras.,devolucion
+REC-168,El indicador de frío presenta una lectura irregular y necesitamos una evaluación del incidente.,devolucion
+REC-169,Solicitamos recoger un producto cuyo envase llegó abierto.,devolucion
+REC-170,El establecimiento tiene existencias del lote sujeto a retiro preventivo.,devolucion
+REC-171,Pedimos revisar una devolución por vencimiento distinto al informado antes del despacho.,devolucion
+REC-172,La compra fue excesiva para nuestra capacidad de almacenamiento y queremos evaluar un retorno.,devolucion
+REC-173,Encontramos un defecto en varias unidades del mismo lote y solicitamos intervención de Calidad.,devolucion
+REC-174,Necesitamos registrar un caso por posible alteración del producto recibido.,devolucion
+REC-175,El producto equivocado sigue separado y pedimos coordinar su retiro.,devolucion
+REC-176,La solicitud de devolución comercial sigue pendiente y no conocemos el siguiente paso.,devolucion
+REC-177,Queremos solicitar el retorno de cajas sin abrir que ya no forman parte de nuestro surtido.,devolucion
+REC-178,El lote entregado presenta signos de deterioro y pedimos evaluación técnica.,devolucion
+REC-179,Hay unidades afectadas por un posible incidente de cadena de frío durante el traslado.,devolucion
+REC-180,Solicitamos la devolución de una referencia que llegó con el sello interno deteriorado.,devolucion
+REC-181,El aviso de retiro incluye productos que todavía conservamos en almacén.,devolucion
+REC-182,La vida útil prometida no coincide con la que consta en el envase recibido.,devolucion
+REC-183,Pedimos gestionar la devolución de un producto recibido en una presentación incorrecta.,devolucion
+REC-184,Queremos evaluar la devolución comercial de un pedido que excede la demanda prevista.,devolucion
+REC-185,Encontramos una anomalía en el contenido y solicitamos registrar el reporte de calidad.,devolucion
+REC-186,El embalaje estaba intacto pero algunas unidades interiores presentan daños.,devolucion
+REC-187,La solicitud de retiro por defecto de calidad requiere seguimiento y no hemos recibido respuesta.,devolucion
+REC-188,Tenemos productos sin abrir adquiridos hace pocos días y deseamos retornar el excedente.,devolucion
+REC-189,Necesitamos derivar a Calidad una sospecha de alteración de un lote.,devolucion
+REC-190,Solicitamos devolución porque el producto incumple el vencimiento confirmado por escrito.,devolucion
+REC-191,Un indicador del embalaje refrigerado cambió de estado y pedimos revisión técnica.,devolucion
+REC-192,Queremos coordinar el retiro de las unidades dañadas que ya identificamos.,devolucion
+REC-193,El producto fue incluido en un comunicado preventivo y solicitamos instrucciones de retorno.,devolucion
+REC-194,Deseamos devolver una referencia de venta lenta que conserva el envase original.,devolucion
+REC-195,La caja contiene unidades con defectos visibles y pedimos evaluar su devolución.,devolucion
+REC-196,El plazo de vida útil fue menor al informado y queremos registrar el reclamo de retorno.,devolucion
+REC-197,Solicito seguimiento del caso de devolución de mercancía por sobrestock.,devolucion
+REC-198,Tenemos un producto apartado por sospecha de ruptura de frío y pedimos derivación técnica.,devolucion
+REC-199,Pedimos evaluar el retiro de un lote con identificación inconsistente.,devolucion
+REC-200,Las unidades recibidas presentan un defecto de cierre y queremos iniciar el trámite de devolución.,devolucion
