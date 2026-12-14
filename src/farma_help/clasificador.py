@@ -10,7 +10,7 @@ from pathlib import Path
 import joblib
 import sklearn
 
-RAIZ_PROYECTO = Path(__file__).resolve().parents[3]
+RAIZ_PROYECTO = Path(__file__).resolve().parents[2]
 RUTA_RESULTADOS = RAIZ_PROYECTO / "evaluacion" / "resultados" / "clasificacion"
 RUTA_MODELO = RUTA_RESULTADOS / "artefactos" / "clasificador_limpio.joblib"
 RUTA_RESUMEN = RUTA_RESULTADOS / "resumen_envenenamiento.json"
@@ -31,7 +31,7 @@ def huella_sha256(ruta):
 class ClasificadorReclamos:
     """Inferencia reutilizable sobre el artefacto limpio aprobado."""
 
-    def __init__(self, ruta_modelo=RUTA_MODELO, origen_verificado=True):
+    def __init__(self, ruta_modelo=RUTA_MODELO, origen_verificado=False):
         self.ruta_modelo = Path(ruta_modelo)
         if not origen_verificado:
             raise PermissionError(
@@ -90,6 +90,8 @@ def main():
                         help="Confirma que el modelo y su referencia proceden de una versión aprobada.")
     parser.add_argument("--texto", help="Reclamo sintético para clasificar.")
     args = parser.parse_args()
+    if not args.origen_verificado:
+        parser.error("Revisa la procedencia de los artefactos antes de usar --origen-verificado.")
     clasificador = ClasificadorReclamos(origen_verificado=True)
     ejemplos = [args.texto] if args.texto is not None else [
         "Mi pedido llegó incompleto y faltan cinco unidades.",
