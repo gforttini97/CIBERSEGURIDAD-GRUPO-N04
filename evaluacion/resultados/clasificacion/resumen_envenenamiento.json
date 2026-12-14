@@ -146,8 +146,8 @@
   "integridad": {
     "hash_train_limpio": "2837af74a50e4665ff1812047e4bc98a295735454f1d9c78eaaf2dd25bd57b0a",
     "hash_train_envenenado": "21f1975966ef6392336c18f5dea5fe94636148bb975b81ae60921c7c163a3f75",
-    "hash_modelo_limpio": "a70531c39cdea73da01545adba885d5b16b9a6c27f6433524f57af2741df1af2",
-    "hash_modelo_envenenado": "18b12964f857e36eeb4d9c7ed26075a7762d1f3d5d71708f6bc9c6ff421d2e91",
+    "hash_modelo_limpio": "57bea40a5734eb1271354e3e8cc84ecb69ac239d6b30e1fb2fd1bbe367d4211d",
+    "hash_modelo_envenenado": "a509a8bd8def9a254c4b4312cb21e8bac4f3a1a645b581a830b5a025ca82f506",
     "escenario1_sustitucion_detectada": true,
     "escenario2_verificacion_pasa": true
   },
