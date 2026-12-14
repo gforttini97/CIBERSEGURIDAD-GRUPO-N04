@@ -1,0 +1,4 @@
+# Los catálogos de evaluación se registran con su SHA-256 en procedencia.json.
+# Se guardan y se extraen byte a byte (sin conversión LF/CRLF) para que el
+# hash sea el mismo en cualquier sistema operativo y clon del repositorio.
+evaluacion/catalogo/* -text

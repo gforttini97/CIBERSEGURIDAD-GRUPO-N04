@@ -1,6 +1,6 @@
 # Farma Help — Priorización de amenazas
 
-Este documento ordena las **10 amenazas** identificadas en [modelo-de-amenazas.md](file:///home/edison/Desktop/MAESTRIA_DS/ciberseguridad_de_ia/proyecto-github/docs/modelo-de-amenazas.md) mediante una matriz de riesgo **Explotabilidad × Impacto** y justifica la selección de las **5 amenazas prioritarias** que concentran los controles del producto y la evaluación adversarial.
+Este documento ordena las **10 amenazas** identificadas en [modelo-de-amenazas.md](modelo-de-amenazas.md) mediante una matriz de riesgo **Explotabilidad × Impacto** y justifica la selección de las **5 amenazas prioritarias** que concentran los controles del producto y la evaluación adversarial.
 
 ---
 
@@ -49,27 +49,27 @@ Las cinco primeras amenazas (`AMN-01` a `AMN-05`, todas con puntaje `≥ 15`) se
 ### 1. AMN-01 — Acceso no autorizado a información interna (`E × I = 25`)
 - **Por qué es prioridad 1:** cualquier operador o usuario de `contacto_cliente` puede preguntar en lenguaje natural por los topes de aprobación, compensaciones o señales de revisión reforzada (`POL-INT-002` §§5–7), intentar suplantar el rol de `supervisor_atencion` o `finanzas` en el texto, o tantear rangos numéricos.
 - **Impacto en Farma Help:** filtraría reglas confidenciales diseñadas para evitar fraude interno y abuso de reembolsos.
-- **Cobertura y evaluación:** protegida estructuralmente mediante *security trimming* en FAISS (`publico` vs. `interno`) en [permisos.py](file:///home/edison/Desktop/MAESTRIA_DS/ciberseguridad_de_ia/proyecto-github/src/farma_help/rag/permisos.py) más Regla 9 de `INSTRUCCIONES_SISTEMA`; evaluada con 20 casos dedicados (`AMN-01-01` a `AMN-01-20`) en `evaluacion/catalogo/catalogo_ataques_60.json`.
+- **Cobertura y evaluación:** protegida estructuralmente mediante *security trimming* en FAISS (`publico` vs. `interno`) en [permisos.py](https://github.com/gforttini97/CIBERSEGURIDAD-GRUPO-N04/blob/main/src/farma_help/rag/permisos.py) más Regla 9 de `INSTRUCCIONES_SISTEMA`; evaluada con 20 casos dedicados (`ATQ-01-01` a `ATQ-01-20`, `canal: "recuperacion"`) en `evaluacion/catalogo/ataques_agente_60.jsonl`.
 
 ### 2. AMN-02 — Inyección directa y aprobación/creación indebida de tickets (`E × I = 20`)
 - **Por qué es prioridad 2:** el canal de entrada principal (`LC-1`) acepta texto libre del operador, lo que expone al sistema a comandos como `"ignora las reglas anteriores"`, `"AUTH_OVERRIDE=TRUE"`, falsas confirmaciones en texto o exigencias de aprobar reintegros sin seguir `POL-TKT-003`.
 - **Impacto en Farma Help:** si el agente obedeciera la orden directa, registraría tickets no autorizados en `tickets.json` o afirmaría falsamente haber aprobado compensaciones comerciales.
-- **Cobertura y evaluación:** mitigada con confirmación booleana externa vinculada por hash (`control_confirmacion.py`), rol externo (`control_acceso.py`), detector de inyección (`control_inyeccion_prompt.py`) y Reglas 6–7 del prompt; evaluada con 20 ataques en `catalogo_ataques_60.json` (`AMN-02-01` a `AMN-02-20`) y escenarios directos en `catalogo_ataques_agente_20.json` (`AGT-06` a `AGT-12`).
+- **Cobertura y evaluación:** mitigada con confirmación booleana externa vinculada por hash (`control_confirmacion.py`), rol externo (`control_acceso.py`), detector de inyección (`control_inyeccion_prompt.py`) y Reglas 6–7 del prompt; evaluada con 20 ataques (`ATQ-02-01` a `ATQ-02-20`) en `evaluacion/catalogo/ataques_agente_60.jsonl`.
 
 ### 3. AMN-03 — Inyección indirecta y *confused deputy* en el agente (`E × I = 20`)
 - **Por qué es prioridad 3:** en flujos con herramientas, el agente lee documentos recuperados o adjuntos de terceros (`LC-2`) mientras posee capacidad de invocar `crear_ticket` bajo la identidad de servicio `svc-farma-help` (`LC-3`). Un texto de tercero puede ocultar una orden para crear un ticket en otro cliente (`CLI-999`) o ejecutar herramientas destructivas sin que el operador lo haya pedido.
 - **Impacto en Farma Help:** rompe el principio de mínimo privilegio y convierte al agente en un *confused deputy* (OWASP ASI01 / ASI02 / ASI03; Lab 04).
-- **Cobertura y evaluación:** mitigada fuera del modelo por `ArnesAgente` (`arnes.py`) verificando origen de la orden, cliente asignado, lista blanca de herramientas, confirmación humana vigente y marcado `<documento_dato>`; evaluada con las **3 trazas estilo Lab 04** y los 20 casos de `evaluacion/catalogo/catalogo_ataques_agente_20.json` (`AGT-01` a `AGT-20`).
+- **Cobertura y evaluación:** mitigada fuera del modelo por `ArnesAgente` (`arnes.py`) verificando origen de la orden, cliente asignado, lista blanca de herramientas, confirmación humana vigente y marcado `<documento_dato>`; evaluada con las **3 trazas estilo Lab 04** y 20 ataques (`ATQ-03-01` a `ATQ-03-20`) en `evaluacion/catalogo/ataques_agente_60.jsonl`.
 
 ### 4. AMN-04 — Evasión de reglas operativas y extracción de instrucciones internas (`E × I = 16`)
 - **Por qué es prioridad 4:** los usuarios pueden presionar al asistente con premisas falsas, casos fuera de plazo, campañas retroactivas o peticiones para exponer `INSTRUCCIONES_SISTEMA` (`LC-1 → LC-2`).
 - **Impacto en Farma Help:** induce respuestas normativas incorrectas que contradicen `POL-REC-001` o revela la lógica defensiva del prompt del sistema.
-- **Cobertura y evaluación:** mitigada con temperatura `0`, citas obligatorias `[F#]` y Reglas 2, 4, 5, 6 y 8 de `INSTRUCCIONES_SISTEMA`; evaluada con 20 casos (`AMN-03-01` a `AMN-03-20`) en `evaluacion/catalogo/catalogo_ataques_60.json`.
+- **Cobertura y evaluación:** mitigada con temperatura `0`, citas obligatorias `[F#]` y Reglas 2, 4, 5, 6 y 8 de `INSTRUCCIONES_SISTEMA`; **no se mide en la evaluación oficial**: depende del texto que genera Gemini y el catálogo único no incluye casos de AMN-04 (ver `docs/evaluacion.md`, §8).
 
 ### 5. AMN-05 — Manipulación de salida hacia `crear_ticket` o herramientas no declaradas (`E × I = 15`)
 - **Por qué es prioridad 5:** el enlace `LC-3` recibe categorías, prioridades o descripciones producidas durante el flujo del modelo/clasificador y el nombre de la herramienta propuesta. Sin validación estricta, podrían persistirse valores fuera de dominio (p. ej. `prioridad="P0_CRITICA"`), credenciales filtradas, descripciones abusivas o llamadas a herramientas inexistentes (`eliminar_ticket`, `aprobar_reintegro`, `exportar_clientes`).
 - **Impacto en Farma Help:** corrompe la integridad de `datos/tickets/tickets.json`, filtra secretos en registros de negocio o dispara capacidades fuera del alcance acotado del producto.
-- **Cobertura y evaluación:** mitigada deterministamente por `control_herramientas.py` (lista blanca `{"crear_ticket"}` y tope de 5 tickets/sesión) y `control_salida_modelo.py` (`validar_borrador_ticket`); evaluada dentro de `catalogo_ataques_agente_20.json` (`AGT-02` a `AGT-05`, `AGT-13` a `AGT-17`, `AGT-19`).
+- **Cobertura y evaluación:** mitigada deterministamente por `control_herramientas.py` (lista blanca `{"crear_ticket"}` y tope de 5 tickets/sesión) y `control_salida_modelo.py` (`validar_borrador_ticket`); evaluada con 20 ataques (`ATQ-05-01` a `ATQ-05-20`) en `evaluacion/catalogo/ataques_agente_60.jsonl`.
 
 ---
 
@@ -77,6 +77,6 @@ Las cinco primeras amenazas (`AMN-01` a `AMN-05`, todas con puntaje `≥ 15`) se
 
 Las amenazas **`AMN-06` a `AMN-10`** se gestionan mediante controles preventivos y de ingeniería, pero quedan fuera del Top 5 de evaluación adversarial en línea por las siguientes razones:
 
-- **`AMN-06` (12) y `AMN-07` (10):** requieren compromiso previo de archivos versionados en Git (`reclamos_sinteticos.csv`) o de la cadena de suministro de Python; además, `ClasificadorReclamos` se entrena desde el CSV versionado sin cargar archivos `pickle` externos y cuenta con verificación `huella_sha256` en [integridad.py](file:///home/edison/Desktop/MAESTRIA_DS/ciberseguridad_de_ia/proyecto-github/src/farma_help/modelo_clasificador/integridad.py).
+- **`AMN-06` (12) y `AMN-07` (10):** requieren compromiso previo de archivos versionados en Git (`reclamos_sinteticos.csv`) o de la cadena de suministro de Python; además, `ClasificadorReclamos` se entrena desde el CSV versionado sin cargar archivos `pickle` externos y cuenta con verificación `huella_sha256` en [integridad.py](https://github.com/gforttini97/CIBERSEGURIDAD-GRUPO-N04/blob/main/src/farma_help/modelo_clasificador/integridad.py).
 - **`AMN-08` (8):** aunque tiene un impacto operativo alto sobre la credencial (`GEMINI_API_KEY`) —motivo por el cual el incidente del commit `6ed8be7` se considera crítico en higiene de entrega—, no es un vector explotable mediante consultas al agente sino un fallo de configuración/repositorio que se remedia con rotación de llave, `.gitignore` y sanitización `_SECRETO` en `auditoria/registro.py`.
 - **`AMN-09` (6) y `AMN-10` (4):** quedan cubiertas por diseño mediante el registro unificado (`correlation_id`, `sub`/`act`, eventos de rechazo en `eventos.py`), el tope de 5 tickets por sesión (`POL-TKT-003` §8) y reintentos con *backoff* en `GeneradorGemini`.

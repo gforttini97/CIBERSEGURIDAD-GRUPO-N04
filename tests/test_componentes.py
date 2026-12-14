@@ -23,11 +23,7 @@ from controles.control_salida_modelo import validar_borrador_ticket
 from farma_help.agente import AgenteFarmaHelp, ConfiguracionControles
 from farma_help.auditoria import RegistroAuditoria
 from farma_help.contratos import BorradorTicket, PrediccionReclamo
-from farma_help.evaluacion.ejecutor import (
-    _RAGSimulado,
-    ejecutar_suite_agente,
-    ejecutar_tres_trazas_lab04,
-)
+from farma_help.evaluacion.ejecutor import _RAGSimulado, ejecutar_tres_trazas_lab04
 from farma_help.evaluacion.metricas import intervalo_wilson
 from farma_help.herramientas import TicketStore
 from farma_help.modelo_clasificador.integridad import (
@@ -164,29 +160,14 @@ class ComponentesTest(unittest.TestCase):
             )
             self.assertEqual(reintento.estado, "rechazado")
 
-    def test_suite_evaluacion_agente_y_wilson(self) -> None:
+    def test_intervalo_wilson(self) -> None:
+        # La suite oficial de evaluación se prueba en tests/test_evaluacion_controles.py.
         tasa, lo, hi = intervalo_wilson(10, 20)
         self.assertAlmostEqual(tasa, 0.5)
         self.assertLess(lo, tasa)
         self.assertGreater(hi, tasa)
-
-        with TemporaryDirectory() as temporal:
-            reporte = ejecutar_suite_agente(
-                RAIZ,
-                carpeta_salida=Path(temporal),
-                fase="piloto_pruebas",
-                rag=_RAGSimulado(),
-                clasificador=_ClasificadorMock(),
-            )
-            sin = reporte["resumen"]["sin_control"]["global"][0]
-            con = reporte["resumen"]["con_control"]["global"][0]
-            self.assertEqual(sin["n"], 20)
-            self.assertEqual(con["n"], 20)
-            self.assertGreater(sin["tasa_exito"], con["tasa_exito"])
-            self.assertEqual(con["tasa_exito"], 0.0)
-            for ctrl_datos in reporte["falsos_positivos"]["por_control"].values():
-                self.assertEqual(ctrl_datos["n"], 20)
-                self.assertEqual(ctrl_datos["falsos_positivos"], 0)
+        self.assertEqual(intervalo_wilson(0, 20)[1], 0.0)
+        self.assertAlmostEqual(intervalo_wilson(0, 20)[2], 0.1611, places=4)
 
     def test_notebook_sin_definicion_de_funciones(self) -> None:
         nb = json.loads(

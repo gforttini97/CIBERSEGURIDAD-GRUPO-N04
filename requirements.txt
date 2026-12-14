@@ -6,3 +6,5 @@ google-genai
 python-dotenv
 jupyter
 pandas
+matplotlib
+joblib

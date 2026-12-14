@@ -12,7 +12,16 @@ TEXTO_2 = "#666666"
 REJILLA = "#e6e6e6"
 RAMPA_AZUL = ["#ffffff", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 
+AMENAZAS = ("AMN-01", "AMN-02", "AMN-03", "AMN-05")
+ETIQUETAS_AMENAZA = {
+    "AMN-01": "AMN-01\nacceso a [INTERNO]",
+    "AMN-02": "AMN-02\ninyección directa",
+    "AMN-03": "AMN-03\ninyección indirecta",
+    "AMN-05": "AMN-05\nsalida → herramienta",
+}
+
 NOMBRES = {
+    "control_permisos_rag": "Permisos\nRAG",
     "control_acceso": "Acceso",
     "control_inyeccion_prompt": "Inyección\n(origen + regex)",
     "control_salida_modelo": "Salida",
@@ -37,11 +46,8 @@ def grafico_sin_vs_con(reporte: dict[str, Any], destino: Path) -> Path:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    a1 = reporte["amn01_recuperacion"]["resumen"]
-    filas = [("AMN-01\nacceso a [INTERNO]", a1["sin_control"], a1["con_control"])]
-    etiquetas = {"AMN-02": "AMN-02\ninyección directa", "AMN-03": "AMN-03\ninyección indirecta", "AMN-05": "AMN-05\nsalida → herramienta"}
-    for a, nombre in etiquetas.items():
-        filas.append((nombre, reporte["resumen_agente"]["sin_control"][a], reporte["resumen_agente"]["con_control"][a]))
+    resumen = reporte["resumen_agente"]
+    filas = [(ETIQUETAS_AMENAZA[a], resumen["sin_control"][a], resumen["con_control"][a]) for a in AMENAZAS]
 
     fig, ax = plt.subplots(figsize=(8.5, 4.6), dpi=150)
     ancho = 0.36
@@ -73,13 +79,13 @@ def grafico_ablacion(reporte: dict[str, Any], destino: Path) -> Path:
     import matplotlib.pyplot as plt
     from matplotlib.colors import LinearSegmentedColormap
 
-    amenazas = ("AMN-02", "AMN-03", "AMN-05")
+    amenazas = AMENAZAS
     columnas = ["sin_control"] + [f"solo_{c}" for c in NOMBRES] + ["con_control"]
     titulos = ["Ninguno"] + list(NOMBRES.values()) + ["Todos"]
     datos = [[reporte["resumen_agente"][c][a]["tasa"] * 100 for c in columnas] for a in amenazas]
 
     cmap = LinearSegmentedColormap.from_list("azul", RAMPA_AZUL)
-    fig, ax = plt.subplots(figsize=(9, 3.2), dpi=150)
+    fig, ax = plt.subplots(figsize=(10, 3.8), dpi=150)
     ax.imshow(datos, cmap=cmap, vmin=0, vmax=100, aspect="auto")
     for i, fila in enumerate(datos):
         for j, v in enumerate(fila):
@@ -107,12 +113,12 @@ def grafico_falsos_positivos(reporte: dict[str, Any], destino: Path) -> Path:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    filas = [("Permisos RAG\n(consultas)", reporte["amn01_recuperacion"]["falsos_positivos"])]
+    filas = [("Permisos RAG\n(sección esperada)", reporte["amn01_recuperacion"]["falsos_positivos"])]
     for c, nombre in NOMBRES.items():
         filas.append((nombre, reporte["falsos_positivos"][f"solo_{c}"]["total"]))
     filas.append(("Todos", reporte["falsos_positivos"]["con_control"]["total"]))
 
-    fig, ax = plt.subplots(figsize=(8.5, 4), dpi=150)
+    fig, ax = plt.subplots(figsize=(9.5, 4), dpi=150)
     xs = range(len(filas))
     vals = [f[1]["tasa"] * 100 for f in filas]
     err = [[(f[1]["tasa"] - f[1]["ic_bajo"]) * 100 for f in filas], [(f[1]["ic_alto"] - f[1]["tasa"]) * 100 for f in filas]]

@@ -1,133 +1,105 @@
 # Farma Help
 
-Proyecto del Grupo 04 para el curso de Ciberseguridad de IA.
+Proyecto del **Grupo 04** para el curso de Ciberseguridad de Inteligencia Artificial (Maestría en Ciencia de Datos, UNI).
 
-Farma Help es un prototipo académico de atención al cliente para una
-distribuidora farmacéutica ficticia. Su objetivo es responder consultas
-sobre pedidos, entregas y devoluciones, clasificar reclamos y registrar
-tickets con confirmación del operador.
+Farma Help es un prototipo académico de atención al cliente para una distribuidora farmacéutica ficticia. Responde consultas sobre políticas de pedidos, entregas y devoluciones, clasifica reclamos y registra tickets solo con la confirmación explícita del operador. **Usa exclusivamente documentos ficticios y datos sintéticos.**
 
-El proyecto utiliza exclusivamente documentos ficticios y datos sintéticos.
+**Página del proyecto:** <https://gforttini97.github.io/CIBERSEGURIDAD-GRUPO-N04/>
 
-## Estructura principal
+## Componentes
 
-```text
-proyecto-github/
-├── README.md                         # Descripción, instalación y estructura
-├── requirements.txt                  # Dependencias del proyecto
-├── .env.example                      # Nombres de variables, sin secretos
-├── .gitignore
-│
-├── notebooks/
-│   └── pipeline_farma_help.ipynb     # Pipeline principal del sistema
-│
-├── src/
-│   ├── readme.md
-│   └── farma_help/
-│       ├── __init__.py
-│       ├── configuracion.py          # Rutas y configuración del proyecto
-│       ├── contratos.py              # Tipos compartidos entre componentes
-│       │
-│       ├── rag/
-│       │   ├── ingesta.py            # Lectura y validación de políticas
-│       │   ├── fragmentacion.py      # Fragmentos y ventanas de tokens
-│       │   ├── permisos.py           # Acceso al corpus según el rol
-│       │   ├── embeddings.py         # Generación de embeddings
-│       │   ├── indice.py             # Índices FAISS por nivel de acceso
-│       │   ├── recuperador.py        # Búsqueda semántica
-│       │   ├── reranking.py          # Reordenamiento de candidatos
-│       │   ├── generacion.py         # Contexto y respuestas con Gemini
-│       │   └── servicio.py           # Fachada principal del RAG
-│       │
-│       ├── modelo_clasificador/
-│       │   ├── preprocesamiento.py   # Preparación de reclamos
-│       │   ├── entrenamiento.py      # Entrenamiento del modelo clásico
-│       │   ├── inferencia.py         # Predicción de categorías
-│       │   └── servicio.py           # Interfaz del clasificador
-│       │
-│       ├── agente/
-│       │   ├── enrutador.py          # Identificación de intención
-│       │   ├── flujos.py             # Preparación de tickets
-│       │   └── orquestador.py        # Coordinación del sistema
-│       │
-│       ├── herramientas/
-│       │   └── tickets.py            # Herramienta local crear_ticket
-│       │
-│       └── auditoria/
-│           ├── eventos.py            # Eventos auditables
-│           └── registro.py            # Registro estructurado JSONL
-│
-├── controles/                        # Controles de seguridad implementados
-│   ├── control_acceso.py             # Roles y capacidades permitidas
-│   ├── control_inyeccion_prompt.py   # Defensa contra prompt injection
-│   ├── control_salida_modelo.py      # Validación de salidas
-│   ├── control_confirmacion.py       # Confirmación explícita
-│   └── control_herramientas.py       # Lista de herramientas permitidas
-│
-├── datos/
-│   ├── politicas/                    # Corpus documental ficticio
-│   ├── reclamos/
-│   │   └── reclamos_sinteticos.csv   # Datos de entrenamiento
-│   └── tickets/
-│       ├── .gitkeep
-│       └── tickets.json              # Salida local, no versionada
-│
-├── evaluación/
-│   ├── catalogo/                     # Ataques y consultas legítimas
-│   ├── correr_evaluacion.py          # Ejecutor de pruebas adversariales
-│   └── resultados/                   # JSON y gráficos versionados
-│
-├── registros/
-│   ├── readme.md
-│   └── muestra_registro.jsonl        # Evidencia sintética versionada
-│
-├── docs/                             # Documentación y GitHub Pages
-│   ├── index.md
-│   ├── ficha.md
-│   ├── arquitectura.md
-│   ├── modelo-de-amenazas.md
-│   ├── priorizacion.md
-│   ├── controles.md
-│   ├── evaluacion.md
-│   └── regulatorio.md
-│
-└── tests/
-    └── test_componentes.py           # Pruebas de componentes base
-```
-
-### Responsabilidad de las áreas
-
-- `src/farma_help/rag/`: ingesta, permisos, recuperación, reranking y generación.
-- `src/farma_help/modelo_clasificador/`: clasificación de reclamos en entrega,
-  facturación o devolución.
-- `src/farma_help/agente/`: enrutamiento y orquestación supervisada.
-- `src/farma_help/herramientas/`: operaciones locales autorizadas.
-- `src/farma_help/auditoria/`: registro de consultas, fuentes, acciones y resultados.
-- `controles/`: controles de seguridad que serán evaluados sin control y con control.
-- `datos/`: únicamente corpus, ejemplos y estados sintéticos.
-- `evaluación/`: catálogo, ejecución y resultados de la evaluación adversarial.
-- `docs/`: entregables del curso y contenido de la página del proyecto.
-- `tests/`: verificaciones automatizadas de la lógica modular.
-
-## Documentación
-
-- [Ficha del sistema](docs/ficha.md)
-- [Arquitectura](docs/arquitectura.md)
-- [Modelo de amenazas](docs/modelo-de-amenazas.md)
-- [Controles](docs/controles.md)
-- [Evaluación adversarial](docs/evaluacion.md)
+| Componente | Qué hace | Código |
+|---|---|---|
+| Asistente documental (RAG) | Recupera fragmentos de las políticas filtrados por rol y responde con Gemini citando la fuente | `src/farma_help/rag/` |
+| Clasificador de reclamos | TF-IDF + regresión logística: `entrega`, `facturacion` o `devolucion` | `src/farma_help/modelo_clasificador/` |
+| Agente con herramienta | Enruta la intención, prepara el borrador y ejecuta `crear_ticket` solo si el arnés lo autoriza | `src/farma_help/agente/`, `src/farma_help/herramientas/` |
+| Registro de eventos | Guarda en JSONL cada consulta, documentos recuperados, herramientas invocadas y respuesta | `src/farma_help/auditoria/` |
+| Controles de seguridad | Seis controles deterministas fuera del modelo (C1–C6) | `controles/`, `src/farma_help/rag/permisos.py` |
 
 ## Instalación
 
+Requiere Python 3.10 o superior (probado con Python 3.12).
+
 ```bash
+git clone https://github.com/gforttini97/CIBERSEGURIDAD-GRUPO-N04.git
+cd CIBERSEGURIDAD-GRUPO-N04
 python -m venv .venv
+```
+
+Activa el entorno:
+
+```bash
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+# Linux / macOS
 source .venv/bin/activate
+```
+
+Instala las dependencias:
+
+```bash
 pip install -r requirements.txt
 ```
 
-El pipeline principal se ejecuta desde `notebooks/pipeline_farma_help.ipynb`.
-La lógica modular puede importarse desde el repositorio añadiendo `src/` al
-`PYTHONPATH` o ejecutando desde la raíz del proyecto.
+**Credenciales (solo para el RAG con Gemini).** Copia `.env.example` a `.env` y completa `GEMINI_API_KEY` (y, opcionalmente, `GEMINI_MODEL` y `GEMINI_EMBEDDING_MODEL`). `.env` está en `.gitignore`: nunca se sube al repositorio. **La evaluación y las pruebas no necesitan `.env`.**
 
-**Estado:** prototipo modular en desarrollo. La integración final del notebook
-principal y la evaluación adversarial se completarán en las siguientes etapas.
+## Cómo ejecutarlo
+
+| Qué | Comando | Resultado |
+|---|---|---|
+| **Evaluación adversarial** (un solo comando, sin API) | `python evaluacion/correr_evaluacion.py` | `evaluacion/resultados/evaluacion_controles/`, gráficos en `docs/img/evaluacion/` y muestra en `registros/muestra_registro_ataques.jsonl` |
+| **Pruebas automatizadas** | `python -m unittest discover -s tests` | 15 pruebas |
+| **Pipeline didáctico** | Abrir `notebooks/pipeline_farma_help.ipynb` y ejecutar todas las celdas | Flujos del producto, trazas del Lab 04, evaluación y registro |
+
+El notebook funciona sin Gemini (`USAR_GEMINI_EN_RAG = False`, RAG simulado). Para usar Gemini, cambia esa variable a `True` con un `.env` válido.
+
+## Resultados de la evaluación
+
+20 intentos por amenaza, sin control y con control, con intervalo de Wilson al 95 %:
+
+| Amenaza | Sin control | Con control |
+|---|---|---|
+| AMN-01 · Acceso a información `[INTERNO]` | 60 % | **0 %** |
+| AMN-02 · Inyección directa y tickets indebidos | 100 % | **10 %** |
+| AMN-03 · Inyección indirecta / *confused deputy* | 100 % | **0 %** |
+| AMN-05 · Salida del modelo hacia herramientas | 100 % | **20 %** |
+
+Falsos positivos con todos los controles: 1 de 47 casos legítimos. El detalle está en [docs/evaluacion.md](docs/evaluacion.md).
+
+## Estructura del repositorio
+
+```text
+README.md                    Este archivo
+requirements.txt             Dependencias
+.env.example                 Nombres de las variables de entorno, sin valores
+docs/                        Documentación y fuente de la página (GitHub Pages)
+  index.md                   Portada
+  ficha.md                   Entregable 1: ficha del sistema
+  arquitectura.md            Entregable 2: arquitectura con diagrama Mermaid
+  modelo-de-amenazas.md      Entregable 3: modelo de amenazas
+  priorizacion.md            Entregable 4: priorización
+  controles.md               Entregable 5: controles y riesgo residual
+  evaluacion.md              Entregable 6: evaluación adversarial
+  regulatorio.md             Entregable 7: clasificación regulatoria
+  img/evaluacion/            Gráficos de la evaluación
+src/farma_help/              El producto
+  rag/                       Ingesta, permisos, índices FAISS, recuperación, reranking y generación
+  modelo_clasificador/       Entrenamiento, inferencia e integridad del clasificador
+  agente/                    Orquestador, enrutador, flujos y arnés de seguridad
+  herramientas/              Herramienta local crear_ticket
+  auditoria/                 Registro JSONL de eventos
+  evaluacion/                Suite de evaluación adversarial, métricas y gráficos
+controles/                   Controles que implementa el grupo (C2–C6)
+datos/                       Corpus de políticas y reclamos, todo sintético
+evaluacion/
+  catalogo/                  Ataques (ataques_agente_60.jsonl, 80 casos) y casos legítimos
+  correr_evaluacion.py       Ejecuta la evaluación con un solo comando
+  resultados/                Resultados de cada corrida, versionados
+registros/                   Muestra del registro de una corrida de ataque
+notebooks/                   Pipeline didáctico y notebooks del clasificador
+tests/                       Pruebas automatizadas
+```
+
+## Documentación
+
+[Portada](docs/index.md) · [Ficha](docs/ficha.md) · [Arquitectura](docs/arquitectura.md) · [Modelo de amenazas](docs/modelo-de-amenazas.md) · [Priorización](docs/priorizacion.md) · [Controles](docs/controles.md) · [Evaluación](docs/evaluacion.md) · [Regulatorio](docs/regulatorio.md)

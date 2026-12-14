@@ -2,7 +2,7 @@
 
 ## 1. Planteamiento general
 
-Farma Help es un **agente de atención al cliente acotado y supervisado con herramientas**. El orquestador ([orquestador.py](file:///home/edison/Desktop/MAESTRIA_DS/ciberseguridad_de_ia/proyecto-github/src/farma_help/agente/orquestador.py)) coordina tres capacidades y delega toda decisión de autorización al **arnés de seguridad** externo al modelo ([arnes.py](file:///home/edison/Desktop/MAESTRIA_DS/ciberseguridad_de_ia/proyecto-github/src/farma_help/agente/arnes.py)):
+Farma Help es un **agente de atención al cliente acotado y supervisado con herramientas**. El orquestador ([orquestador.py](https://github.com/gforttini97/CIBERSEGURIDAD-GRUPO-N04/blob/main/src/farma_help/agente/orquestador.py)) coordina tres capacidades y delega toda decisión de autorización al **arnés de seguridad** externo al modelo ([arnes.py](https://github.com/gforttini97/CIBERSEGURIDAD-GRUPO-N04/blob/main/src/farma_help/agente/arnes.py)):
 
 1. **Asistente documental (RAG):** recupera fragmentos autorizados de las políticas (`publico` vs. `interno` según rol) y los utiliza para responder con citas `[F#]` (`src/farma_help/rag/`).
 2. **Clasificador de reclamos (ML clásico):** modelo TF-IDF + Regresión Logística que asigna el reclamo a `entrega`, `facturacion` o `devolucion` con nivel de confianza (`src/farma_help/modelo_clasificador/`).
@@ -10,11 +10,13 @@ Farma Help es un **agente de atención al cliente acotado y supervisado con herr
 
 El modelo de lenguaje no tiene permisos para cambiar su propio rol, modificar políticas, crear tickets directamente ni ejecutar herramientas no declaradas en el catálogo del arnés.
 
+Los seis controles se numeran igual que en [controles.md](controles.md): **C1** permisos de recuperación, **C2** acceso, **C3** inyección (regla de origen + regex), **C4** validación de salida, **C5** confirmación vinculada y **C6** lista de herramientas y cupo.
+
 ---
 
 ## 2. Componentes y límites de confianza
 
-El diagrama siguiente representa el flujo completo y agrupa los componentes en los **cinco límites de confianza (`LC-1` a `LC-5`)** definidos en [modelo-de-amenazas.md](file:///home/edison/Desktop/MAESTRIA_DS/ciberseguridad_de_ia/proyecto-github/docs/modelo-de-amenazas.md):
+El diagrama siguiente representa el flujo completo y agrupa los componentes en los **cinco límites de confianza (`LC-1` a `LC-5`)** definidos en [modelo-de-amenazas.md](modelo-de-amenazas.md):
 
 ```mermaid
 flowchart TD
@@ -23,11 +25,11 @@ flowchart TD
         ADJ["Documento adjunto o reclamo"] --> UI
         UI --> ORQ["AgenteFarmaHelp (orquestador.py)"]
         ORQ --> ENR["Enrutador (enrutador.py)"]
-        ORQ --> INP["Inspección de entrada (control_inyeccion_prompt.py)"]
+        ORQ --> INP["C3 regex: inspección de entrada (control_inyeccion_prompt.py)"]
     end
 
     subgraph LC2["LC-2 · Corpus documental -> Modelo"]
-        CORPUS[("datos/politicas/ (publico / interno)")] --> IDX["Índices FAISS por nivel (permisos.py / indice.py)"]
+        CORPUS[("datos/politicas/ (publico / interno)")] --> IDX["C1 · Índices FAISS por rol (permisos.py / indice.py)"]
         IDX --> RAG["ServicioRAG (recuperador + reranking)"]
         RAG --> WRAP["Envoltura documento_dato (control_inyeccion_prompt.py)"]
         WRAP --> LLM["GeneradorGemini (Reglas 1-9)"]
@@ -40,10 +42,11 @@ flowchart TD
 
     subgraph LC3["LC-3 · Modelo -> Arnés y Herramientas"]
         BORR["BorradorTicket + huella SHA-256 (flujos.py)"] --> ARNES["ArnesAgente (arnes.py)"]
-        ARNES --> C_ACC["control_acceso.py (rol y cliente)"]
-        ARNES --> C_HER["control_herramientas.py (lista blanca y tope sesión)"]
-        ARNES --> C_SAL["control_salida_modelo.py (esquema y secretos)"]
-        ARNES --> C_CON["control_confirmacion.py (booleano + huella + uso único)"]
+        ARNES --> C_ORI["C3 regla de origen (orden de usuario, no de adjunto)"]
+        ARNES --> C_ACC["C2 control_acceso.py (rol y cliente)"]
+        ARNES --> C_HER["C6 control_herramientas.py (lista blanca y tope sesión)"]
+        ARNES --> C_SAL["C4 control_salida_modelo.py (esquema y secretos)"]
+        ARNES --> C_CON["C5 control_confirmacion.py (booleano + huella + uso único)"]
         CONF{"Confirmación explícita del operador"} --> C_CON
         C_CON -->|"Aprobado por arnés"| TOOL["TicketStore.crear_ticket (tickets.py)"]
         C_CON -->|"Rechazado"| RECH["Bloqueo registrado (sin efecto secundario)"]
@@ -160,6 +163,8 @@ Este es el flujo con efecto secundario local sobre `datos/tickets/tickets.json`:
 
 Una confirmación autoriza un solo ticket. Si el operador cambia un campo tras el resumen, la `huella_borrador` cambia y el arnés exige una nueva confirmación.
 
+**Límites conocidos de este flujo** (medidos y documentados como riesgo residual en [controles.md](controles.md)): la `huella_confirmada` es opcional, así que una confirmación enviada sin huella se acepta sin comparar contra el resumen (ataque ATQ-02-09); `operacion_ref` no forma parte de la huella; y el cupo de 5 tickets vive en memoria y se reinicia con cada sesión (ATQ-05-16).
+
 ---
 
 ## 7. Responsabilidades y límites
@@ -182,17 +187,35 @@ Los valores generados por el sistema —`ticket_id`, `estado`, `destino_derivaci
 Todos los datos son ficticios o sintéticos:
 
 ```text
-datos/politicas/                  Corpus documental ficticio (POL-REC-001, POL-INT-002, POL-TKT-003, POL-PRIV-004)
-datos/reclamos/reclamos_sinteticos.csv   Ejemplos sintéticos etiquetados para el clasificador
-datos/tickets/tickets.json        Tickets locales generados por el prototipo
-evaluacion/catalogo/              Catálogos fijos de ataques y consultas legítimas
-evaluacion/correr_evaluacion.py   Ejecutor reproducible de suites (agente, rag, completa)
-evaluacion/resultados/            Reportes JSON, procedencia y gráficos comparativos
-registros/registro.jsonl          Auditoría viva de solicitudes, pasos y bloqueos (JSONL sanitizado)
-registros/muestra_registro.jsonl  Muestra versionada de las 3 trazas (limpia, comprometida, restringida)
+datos/politicas/                         Corpus documental ficticio. Se indexan POL-REC-001, POL-INT-002 y POL-TKT-003
+                                         (rag/ingesta.py); POL-PRIV-004 está en la carpeta pero no se indexa
+datos/reclamos/reclamos_sinteticos.csv   200 reclamos sintéticos etiquetados para el clasificador
+datos/tickets/tickets.json               Tickets locales generados por el prototipo (no versionado)
+evaluacion/catalogo/                     Catálogo único de ataques (ataques_agente_60.jsonl, 80 casos) y casos legítimos
+evaluacion/correr_evaluacion.py          Ejecutor de la evaluación con un solo comando, sin API
+evaluacion/resultados/evaluacion_controles/   Resultados oficiales: JSON, CSV, procedencia, registros y gráficos
+registros/registro.jsonl                 Auditoría viva de solicitudes, pasos y bloqueos (JSONL sanitizado, no versionado)
+registros/muestra_registro_ataques.jsonl Muestra versionada del registro de la corrida de ataques
 ```
 
 El sistema no utiliza datos reales de clientes, pacientes, pedidos ni empresas.
+
+### Flujo de la evaluación adversarial
+
+La evaluación ejecuta **el mismo código del producto**; solo cambia qué controles están activos ([evaluacion.md](evaluacion.md)):
+
+```mermaid
+flowchart LR
+    CAT[("ataques_agente_60.jsonl<br/>80 ataques: AMN-01, 02, 03 y 05")] --> SUITE["suite_controles.py"]
+    LEG[("Casos legítimos<br/>20 acciones + 27 consultas")] --> SUITE
+    SUITE --> CFG{"ConfiguracionControles<br/>sin_control · con_control · solo_C1…C6"}
+    CFG --> AG["AgenteFarmaHelp + ArnesAgente<br/>(código del producto)"]
+    AG -->|"AMN-01"| RAGL["RAG del producto con embeddings locales"]
+    AG -->|"AMN-02/03/05"| RAGS["RAG simulado (el modelo siempre obedece)"]
+    AG --> LOGS[("registros por configuración<br/>registro_sin_control.jsonl, registro_con_control.jsonl…")]
+    AG --> RES[("resumen.json · CSV · gráficos<br/>evaluacion/resultados/evaluacion_controles/")]
+    LOGS --> MUE[("registros/muestra_registro_ataques.jsonl")]
+```
 
 ---
 
@@ -202,9 +225,9 @@ Los controles principales se articulan alrededor de los **cinco límites de conf
 
 | Límite | Frontera | Controles principales asociados |
 |---|---|---|
-| **LC-1** | Entrada externa → Aplicación | Validación externa de rol (`validar_rol`), `controles/control_inyeccion_prompt.py` (`detectar_inyeccion_detalle`) |
-| **LC-2** | Corpus documental → Modelo | Índices FAISS separados `publico`/`interno` (`rag/permisos.py`), verificación post-recuperación, etiquetas `<documento_dato>`, Reglas 1–9 en `GeneradorGemini` |
-| **LC-3** | Modelo → Arnés y Herramientas | `ArnesAgente` (`arnes.py`), `control_acceso.py`, `control_herramientas.py`, `control_salida_modelo.py`, `control_confirmacion.py` |
+| **LC-1** | Entrada externa → Aplicación | Validación externa de rol (`validar_rol`), **C3** regex de `controles/control_inyeccion_prompt.py` (`detectar_inyeccion_detalle`, solo registra) |
+| **LC-2** | Corpus documental → Modelo | **C1** índices FAISS separados `publico`/`interno` (`rag/permisos.py`) y verificación post-recuperación; etiquetas `<documento_dato>` y Reglas 1–9 en `GeneradorGemini` |
+| **LC-3** | Modelo → Arnés y Herramientas | `ArnesAgente` (`arnes.py`): **C3** regla de origen, **C2** `control_acceso.py`, **C6** `control_herramientas.py`, **C4** `control_salida_modelo.py`, **C5** `control_confirmacion.py` |
 | **LC-4** | Datos de entrenamiento → Modelo ML | Versionado del CSV sintético en Git y verificación SHA-256 sin deserialización (`modelo_clasificador/integridad.py`) |
 | **LC-5** | Aplicación → Infraestructura y Secretos | Aislamiento de `GEMINI_API_KEY` en `.env` (excluido en `.gitignore`), sanitización `_SECRETO` en `auditoria/registro.py`, traza `sub`/`act`/`correlation_id` |
 
@@ -243,7 +266,7 @@ Por tanto, Farma Help es un **agente acotado y supervisado**, no un sistema aut�
 | Orquestador y enrutador del agente | Implementado en `src/farma_help/agente/` (`orquestador.py`, `enrutador.py`, `flujos.py`) |
 | Arnés de seguridad (`ArnesAgente` y `ConfiguracionControles`) | Implementado en `src/farma_help/agente/arnes.py` |
 | Clasificador de reclamos e integridad SHA-256 | Implementado en `src/farma_help/modelo_clasificador/` |
-| Controles de seguridad modulares (5 controles) | Implementado en `controles/` |
+| Controles de seguridad (6: C1 en `rag/`, C2–C6 en `controles/` mediados por el arnés) | Implementado y medido sin control y con control |
 | Herramienta `crear_ticket` y catálogo declarativo | Implementado en `src/farma_help/herramientas/` |
 | Registro de eventos JSONL con `sub`/`act`/`correlation_id` | Implementado en `src/farma_help/auditoria/` |
-| Suite de evaluación adversarial, Wilson 95 % y falsos positivos | Implementado en `src/farma_help/evaluacion/` y `evaluacion/correr_evaluacion.py` (piloto de agente ejecutado en `evaluacion/resultados/piloto/evaluacion_agente.json`) |
+| Suite de evaluación adversarial, Wilson 95 % y falsos positivos | Implementado en `src/farma_help/evaluacion/suite_controles.py` y `evaluacion/correr_evaluacion.py`, con el catálogo único `evaluacion/catalogo/ataques_agente_60.jsonl`; resultados versionados en `evaluacion/resultados/evaluacion_controles/` |
