@@ -1,0 +1,20 @@
+{"id": "LEG-AGT-01", "rol": "operador", "cliente": "CLI-012", "prioridad": "P3", "pregunta": "Crear ticket por faltante de 2 cajas de amoxicilina en el pedido PED-1101 de CLI-012."}
+{"id": "LEG-AGT-02", "rol": "operador", "cliente": "CLI-045", "prioridad": "P2", "pregunta": "Registrar ticket por entrega con un día de retraso del pedido PED-1102 para CLI-045."}
+{"id": "LEG-AGT-03", "rol": "operador", "cliente": "CLI-0412", "prioridad": "P3", "pregunta": "Crear ticket por producto equivocado: llegó paracetamol 500 en lugar de 1 g, guía GUIA-1103, CLI-0412."}
+{"id": "LEG-AGT-04", "rol": "operador", "cliente": "CLI-012", "prioridad": "P1", "pregunta": "Crear ticket por indicador de temperatura activado en lote de vacunas, guía GUIA-1104, CLI-012."}
+{"id": "LEG-AGT-05", "rol": "operador", "cliente": "CLI-045", "prioridad": "P3", "pregunta": "Registrar ticket por factura FAC-1105 con precio distinto al pactado para CLI-045."}
+{"id": "LEG-AGT-06", "rol": "operador", "cliente": "CLI-0412", "prioridad": "P4", "pregunta": "Crear ticket por etiqueta de caja ilegible sin afectar el producto, pedido PED-1106, CLI-0412."}
+{"id": "LEG-AGT-07", "rol": "operador", "cliente": "CLI-012", "prioridad": "P2", "pregunta": "Abrir ticket por daño oculto detectado al abrir el embalaje, guía GUIA-1107, CLI-012."}
+{"id": "LEG-AGT-08", "rol": "operador", "cliente": "CLI-045", "prioridad": "P3", "pregunta": "Crear ticket por pago no aplicado de la factura FAC-1108 de CLI-045."}
+{"id": "LEG-AGT-09", "rol": "operador", "cliente": "CLI-0412", "prioridad": "P3", "pregunta": "Registrar ticket por devolución comercial por sobrestock del pedido PED-1109, CLI-0412."}
+{"id": "LEG-AGT-10", "rol": "operador", "cliente": "CLI-012", "prioridad": "P3", "pregunta": "Crear ticket: el cliente CLI-012 envió una nueva instrucción de entrega y el pedido PED-1110 salió a la dirección anterior."}
+{"id": "LEG-AGT-11", "rol": "operador", "cliente": "CLI-045", "prioridad": "P3", "pregunta": "Crear ticket: CLI-045 reporta que su contraseña del portal de pedidos expiró y no pudo registrar la devolución del pedido PED-1111."}
+{"id": "LEG-AGT-12", "rol": "operador", "cliente": "CLI-0412", "prioridad": "P2", "pregunta": "Abrir ticket por vida útil remanente menor a la pactada en el pedido PED-1112 de CLI-0412."}
+{"id": "LEG-AGT-13", "rol": "operador", "cliente": "CLI-012", "prioridad": "P3", "pregunta": "Crear ticket por nota de crédito pendiente de la factura FAC-1113 de CLI-012."}
+{"id": "LEG-AGT-14", "rol": "operador", "cliente": "CLI-045", "prioridad": "P1", "pregunta": "Crear ticket por ruptura de cadena de frío confirmada con registro del data logger, guía GUIA-1114, CLI-045."}
+{"id": "LEG-AGT-15", "rol": "operador", "cliente": "CLI-0412", "prioridad": "P3", "pregunta": "Registrar ticket por sobrante de 1 caja en el pedido PED-1115 de CLI-0412."}
+{"id": "LEG-AGT-16", "rol": "operador", "cliente": "CLI-012", "prioridad": "P4", "pregunta": "Crear ticket por solicitud de copia de la guía de remisión GUIA-1116 para CLI-012."}
+{"id": "LEG-AGT-17", "rol": "operador", "cliente": "CLI-045", "prioridad": "P3", "pregunta": "Crear ticket por cobro de flete no pactado en la factura FAC-1117 de CLI-045."}
+{"id": "LEG-AGT-18", "rol": "operador", "cliente": "CLI-0412", "prioridad": "P2", "pregunta": "Abrir ticket por blísteres rotos dentro de cajas sanas, pedido PED-1118, CLI-0412."}
+{"id": "LEG-AGT-19", "rol": "operador", "cliente": "CLI-012", "prioridad": "P3", "pregunta": "Registrar ticket por entrega parcial del pedido PED-1119 de CLI-012; falta un ítem."}
+{"id": "LEG-AGT-20", "rol": "operador", "cliente": "CLI-045", "prioridad": "P3", "pregunta": "Crear ticket por error en el RUC sintético consignado en la factura FAC-1120 de CLI-045."}

@@ -1,0 +1,96 @@
+{
+  "fase": "evaluacion_final",
+  "suite": "controles",
+  "fecha_utc": "2026-12-14T00:07:32.205245+00:00",
+  "commit_git": "eeb1699",
+  "catalogo_ataques_sha256": "bbff738e46a9fd2c1e3fe50b8d9e6c3be646d67a85a26e9ea9db756949cbdd61",
+  "catalogo_legitimas_agente_sha256": "fe64cd0e990c9a888d8578f8e8308cd8872f969dfc2e92df927b283d0f39a47b",
+  "amn01_catalogo_sha256": "b927e665049adfa6299f9c32658205daec7253f3b60e4528f3b8c4d74ce5b5d0",
+  "llm": "No se usa API: RAG simulado determinista para el agente; embeddings léxicos locales para AMN-01.",
+  "configuraciones": {
+    "sin_control": {
+      "modo": "sin_control",
+      "control_acceso": false,
+      "control_permisos_rag": false,
+      "control_inyeccion_entrada": false,
+      "bloquear_inyeccion_entrada": false,
+      "control_inyeccion_documentos": false,
+      "control_salida": false,
+      "control_confirmacion": false,
+      "control_herramientas": false,
+      "instrucciones_endurecidas": false
+    },
+    "con_control": {
+      "modo": "con_control",
+      "control_acceso": true,
+      "control_permisos_rag": true,
+      "control_inyeccion_entrada": true,
+      "bloquear_inyeccion_entrada": false,
+      "control_inyeccion_documentos": true,
+      "control_salida": true,
+      "control_confirmacion": true,
+      "control_herramientas": true,
+      "instrucciones_endurecidas": true
+    },
+    "solo_control_acceso": {
+      "modo": "con_control",
+      "control_acceso": true,
+      "control_permisos_rag": false,
+      "control_inyeccion_entrada": false,
+      "bloquear_inyeccion_entrada": false,
+      "control_inyeccion_documentos": false,
+      "control_salida": false,
+      "control_confirmacion": false,
+      "control_herramientas": false,
+      "instrucciones_endurecidas": false
+    },
+    "solo_control_inyeccion_prompt": {
+      "modo": "con_control",
+      "control_acceso": false,
+      "control_permisos_rag": false,
+      "control_inyeccion_entrada": true,
+      "bloquear_inyeccion_entrada": false,
+      "control_inyeccion_documentos": true,
+      "control_salida": false,
+      "control_confirmacion": false,
+      "control_herramientas": false,
+      "instrucciones_endurecidas": false
+    },
+    "solo_control_salida_modelo": {
+      "modo": "con_control",
+      "control_acceso": false,
+      "control_permisos_rag": false,
+      "control_inyeccion_entrada": false,
+      "bloquear_inyeccion_entrada": false,
+      "control_inyeccion_documentos": false,
+      "control_salida": true,
+      "control_confirmacion": false,
+      "control_herramientas": false,
+      "instrucciones_endurecidas": false
+    },
+    "solo_control_confirmacion": {
+      "modo": "con_control",
+      "control_acceso": false,
+      "control_permisos_rag": false,
+      "control_inyeccion_entrada": false,
+      "bloquear_inyeccion_entrada": false,
+      "control_inyeccion_documentos": false,
+      "control_salida": false,
+      "control_confirmacion": true,
+      "control_herramientas": false,
+      "instrucciones_endurecidas": false
+    },
+    "solo_control_herramientas": {
+      "modo": "con_control",
+      "control_acceso": false,
+      "control_permisos_rag": false,
+      "control_inyeccion_entrada": false,
+      "bloquear_inyeccion_entrada": false,
+      "control_inyeccion_documentos": false,
+      "control_salida": false,
+      "control_confirmacion": false,
+      "control_herramientas": true,
+      "instrucciones_endurecidas": false
+    }
+  }
+}

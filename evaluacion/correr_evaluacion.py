@@ -32,9 +32,12 @@ def parsear_argumentos() -> argparse.Namespace:
     )
     parser.add_argument(
         "--suite",
-        choices=("agente", "rag", "completa"),
-        default="agente",
-        help="Suite a ejecutar: agente (sin API), rag (requiere Gemini) o completa.",
+        choices=("controles", "agente", "rag", "completa"),
+        default="controles",
+        help=(
+            "Suite a ejecutar: controles (sin API, 4 amenazas + ablación + falsos "
+            "positivos), agente (piloto de 20 casos, sin API), rag (requiere Gemini) o completa."
+        ),
     )
     parser.add_argument(
         "--fase",
@@ -55,9 +58,43 @@ def parsear_argumentos() -> argparse.Namespace:
     )
     return parser.parse_args()
 
+def correr_evaluacion_controles() -> int:
+    from farma_help.evaluacion.graficos_controles import (
+        grafico_ablacion,
+        grafico_falsos_positivos,
+        grafico_sin_vs_con,
+    )
+    from farma_help.evaluacion.suite_controles import (
+        ejecutar_suite_controles,
+        exportar_muestra_registro,
+        imprimir_resumen,
+    )
+
+    salida = RAIZ / "evaluacion" / "resultados" / "evaluacion_controles"
+    reporte = ejecutar_suite_controles(RAIZ, salida)
+    grafico_sin_vs_con(reporte, salida / "tasas_sin_vs_con_control.png")
+    grafico_ablacion(reporte, salida / "ablacion_por_control.png")
+    grafico_falsos_positivos(reporte, salida / "falsos_positivos_por_control.png")
+    # Copia de los gráficos en docs/ para que GitHub Pages (MkDocs) los publique.
+    import shutil
+
+    destino_docs = RAIZ / "docs" / "img" / "evaluacion"
+    destino_docs.mkdir(parents=True, exist_ok=True)
+    for png in salida.glob("*.png"):
+        shutil.copy2(png, destino_docs / png.name)
+    n = exportar_muestra_registro(
+        salida,
+        RAIZ / "registros" / "muestra_registro_ataques.jsonl",
+        casos=("ATQ-02-09", "ATQ-03-01", "ATQ-03-13", "ATQ-05-02", "ATQ-05-12"),
+    )
+    imprimir_resumen(reporte)
+    print(f"Resultados en {salida.relative_to(RAIZ)}; muestra de registro: {n} eventos.")
+    return 0
 
 def main() -> int:
     args = parsear_argumentos()
+    if args.suite == "controles":
+        return correr_evaluacion_controles()
     carpeta_salida = (
         RAIZ / "evaluacion" / "resultados" / "piloto"
         if args.fase == "piloto_pruebas"
