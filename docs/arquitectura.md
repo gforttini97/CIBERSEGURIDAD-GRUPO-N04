@@ -86,7 +86,7 @@ flowchart TD
 
 **Qué recorre cada flujo:** A (consultar) pasa por ①②③; B (clasificar), por ①②③ con el clasificador en medio; C (crear ticket), por los nueve. En A y B, si el adjunto esconde una orden, esa orden entra por ④. En LC-4 ningún control bloquea: solo se calcula la huella SHA-256 de los datos de entrenamiento.
 
-Esta versión también está en `notebooks/pipeline_farma_help.ipynb`.
+**[Volver al pipeline](../notebooks/pipeline_farma_help.ipynb)** · [Ver el pipeline en GitHub](https://github.com/gforttini97/CIBERSEGURIDAD-GRUPO-N04/blob/main/notebooks/pipeline_farma_help.ipynb)
 
 ### 2.2 Versión detallada
 
