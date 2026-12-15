@@ -53,6 +53,12 @@ pip install -r requirements.txt
 
 El notebook funciona sin Gemini (`USAR_GEMINI_EN_RAG = False`, RAG simulado). Para usar Gemini, cambia esa variable a `True` con un `.env` válido.
 
+### Organización de los notebooks
+
+- **`notebooks/pipeline_farma_help.ipynb`**: es el **flujo principal del trabajo**, donde se integra y demuestra el funcionamiento completo del producto (RAG, clasificador, agente, arnés, evaluación y registro).
+- **`notebooks/envenenamiento.ipynb`**: es un notebook adicional para demostrar pruebas y evaluaciones frente a envenenamiento (*backdoor* y curva de dosis) sobre el clasificador de reclamos.
+- **`notebooks/dev/`**: contiene únicamente códigos antiguos generados durante la etapa de desarrollo, conservados solo como evidencia histórica del trabajo (no se utilizan en el flujo actual).
+
 ## Resultados de la evaluación
 
 20 intentos por amenaza, sin control y con control, con intervalo de Wilson al 95 %:
@@ -96,7 +102,7 @@ evaluacion/
   correr_evaluacion.py       Ejecuta la evaluación con un solo comando
   resultados/                Resultados de cada corrida, versionados
 registros/                   Muestra del registro de una corrida de ataque
-notebooks/                   Pipeline didáctico y notebooks del clasificador
+notebooks/                   Flujo principal (pipeline_farma_help.ipynb), envenenamiento.ipynb y respaldo histórico (dev/)
 tests/                       Pruebas automatizadas
 ```
 

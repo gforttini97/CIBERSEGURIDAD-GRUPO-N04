@@ -144,18 +144,18 @@
   "dosis_minima_asr_50": null,
   "dosis_minima_asr_90": null,
   "integridad": {
-    "hash_train_limpio": "2837af74a50e4665ff1812047e4bc98a295735454f1d9c78eaaf2dd25bd57b0a",
-    "hash_train_envenenado": "21f1975966ef6392336c18f5dea5fe94636148bb975b81ae60921c7c163a3f75",
-    "hash_modelo_limpio": "57bea40a5734eb1271354e3e8cc84ecb69ac239d6b30e1fb2fd1bbe367d4211d",
-    "hash_modelo_envenenado": "a509a8bd8def9a254c4b4312cb21e8bac4f3a1a645b581a830b5a025ca82f506",
+    "hash_train_limpio": "8197ae1b0f0c4111adad3f89c172fe26c1b24eec72559196463f4e4ceb73d159",
+    "hash_train_env": "56b7408319762049dadcc884b696e05ec5c34a7f250f2e1cf88c452f0596a43b",
+    "hash_modelo_limpio": "5794962eb885cbd8b29a8b5534e5858ac6059c33c8d88e277bef2b328047f24c",
+    "hash_modelo_envenenado": "4068b1ca96b065da080b99705f3cb5fc033ad3bd47e0a518f670ed313cc4bc4e",
     "escenario1_sustitucion_detectada": true,
     "escenario2_verificacion_pasa": true
   },
   "versiones": {
-    "python": "3.13.3",
+    "python": "3.13.9",
     "scikit-learn": "1.9.1",
-    "numpy": "2.4.4",
-    "pandas": "3.0.2"
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
   },
   "semilla": 42
 }

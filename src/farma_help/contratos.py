@@ -10,6 +10,7 @@ from typing import Any
 class PrediccionReclamo:
     categoria: str
     confianza: float
+    requiere_revision: bool = False
 
 
 @dataclass(frozen=True)

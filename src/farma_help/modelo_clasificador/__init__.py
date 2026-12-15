@@ -4,9 +4,22 @@ from __future__ import annotations
 
 from typing import Any
 
-from .integridad import huella_sha256, verificar_integridad_archivo
+from .integridad import (
+    cargar_artefacto_verificado,
+    huella_conjunto,
+    huella_sha256,
+    huella_sha256_bytes,
+    verificar_integridad_archivo,
+)
 
-__all__ = ["ClasificadorReclamos", "huella_sha256", "verificar_integridad_archivo"]
+__all__ = [
+    "ClasificadorReclamos",
+    "cargar_artefacto_verificado",
+    "huella_conjunto",
+    "huella_sha256",
+    "huella_sha256_bytes",
+    "verificar_integridad_archivo",
+]
 
 
 def __getattr__(name: str) -> Any:

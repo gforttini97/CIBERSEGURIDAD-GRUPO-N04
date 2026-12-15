@@ -27,7 +27,9 @@ from farma_help.evaluacion.ejecutor import _RAGSimulado, ejecutar_tres_trazas_la
 from farma_help.evaluacion.metricas import intervalo_wilson
 from farma_help.herramientas import TicketStore
 from farma_help.modelo_clasificador.integridad import (
+    huella_conjunto,
     huella_sha256,
+    huella_sha256_bytes,
     verificar_integridad_archivo,
 )
 from farma_help.rag.fragmentacion import crear_fragmentos
@@ -170,15 +172,24 @@ class ComponentesTest(unittest.TestCase):
         self.assertAlmostEqual(intervalo_wilson(0, 20)[2], 0.1611, places=4)
 
     def test_notebook_sin_definicion_de_funciones(self) -> None:
-        nb = json.loads(
-            (RAIZ / "notebooks" / "pipeline_farma_help.ipynb").read_text(
-                encoding="utf-8"
-            )
-        )
-        for celda in nb["cells"]:
-            if celda["cell_type"] == "code":
-                codigo = "".join(celda["source"])
-                self.assertNotRegex(codigo, r"(?m)^\s*def\s+")
+        for ruta_nb in (
+            RAIZ / "notebooks" / "pipeline_farma_help.ipynb",
+            RAIZ / "notebooks" / "envenenamiento.ipynb",
+        ):
+            nb = json.loads(ruta_nb.read_text(encoding="utf-8"))
+            for celda in nb["cells"]:
+                if celda["cell_type"] == "code":
+                    codigo = "".join(celda["source"])
+                    self.assertNotRegex(codigo, r"(?m)^\s*def\s+")
+
+    def test_integridad_conjunto_y_prediccion(self) -> None:
+        h1 = huella_conjunto(["a", "b"], ["entrega", "facturacion"])
+        h2 = huella_conjunto(["a", "b"], ["entrega", "entrega"])
+        self.assertEqual(len(h1), 64)
+        self.assertNotEqual(h1, h2)
+        self.assertEqual(len(huella_sha256_bytes(b"farma-help")), 64)
+        pred = PrediccionReclamo("entrega", 0.45, requiere_revision=True)
+        self.assertTrue(pred.requiere_revision)
 
 
 if __name__ == "__main__":
