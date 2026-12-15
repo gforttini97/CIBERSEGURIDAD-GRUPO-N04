@@ -16,6 +16,80 @@ Los seis controles se numeran igual que en [controles.md](controles.md): **C1** 
 
 ## 2. Componentes y límites de confianza
 
+Hay dos versiones del mismo diagrama: la **simplificada** muestra en qué momento actúa cada control y en qué límite de confianza; la **detallada** agrega los módulos y archivos.
+
+### 2.1 Versión simplificada
+
+Naranja: controles, numerados en el orden en que se aplican. Azul: modelos. Gris: entradas, salidas y datos.
+
+```mermaid
+flowchart TD
+    IN(["Operador: consulta + adjunto opcional"])
+
+    subgraph LC1["LC-1 · Entrada externa → Aplicación"]
+        S1["① C3 · Regex de inyección<br/>solo registra, no bloquea"] --> S2["② C2 · ¿El rol puede<br/>usar esta capacidad?"]
+    end
+
+    subgraph LC2["LC-2 · Corpus → Modelo"]
+        S3["③ C1 · Índice según el rol<br/>publico o interno"] --> GEM["RAG + Gemini"]
+    end
+
+    subgraph LC4["LC-4 · Datos de entrenamiento → Modelo ML"]
+        CLF["Clasificador de reclamos<br/>sin control que bloquee"]
+    end
+
+    subgraph LC3["LC-3 · Modelo → Arnés y herramientas"]
+        S4["④ C6 · ¿Herramienta en la lista blanca?"] --> S5["⑤ C3 · ¿La orden viene del usuario<br/>y no de un adjunto?"]
+        S5 --> S6["⑥ C2 · ¿Rol operador y<br/>cliente de su cartera?"]
+        S6 --> S7["⑦ C4 · ¿Borrador válido<br/>y sin credenciales?"]
+        S7 --> S8["⑧ C6 · ¿Menos de 5 tickets<br/>en la sesión?"]
+        S8 --> S9["⑨ C5 · ¿El operador<br/>confirmó este borrador?"]
+    end
+
+    subgraph LC5["LC-5 · Aplicación → Infraestructura y secretos"]
+        TK[("Ticket creado")]
+        LOG[("Registro de auditoría")]
+    end
+
+    OUT(["Respuesta al operador"])
+
+    IN --> S1
+    S2 -->|"A · consulta"| S3
+    S2 -->|"B · clasificar<br/>C · crear ticket"| CLF
+    CLF -->|"busca políticas"| S3
+    GEM -->|"A y B"| OUT
+    GEM -->|"C · borrador"| S4
+    IN -.->|"A y B · orden oculta<br/>en el adjunto"| S4
+    S9 -->|"todo en orden"| TK
+    TK --> OUT
+    LC3 -.->|"si algo falla: bloqueo"| LOG
+
+    classDef control fill:#fde3d3,stroke:#c2410c,stroke-width:2px,color:#1f2937
+    classDef comp fill:#dbeafe,stroke:#1d4ed8,color:#1f2937
+    classDef dato fill:#e5e7eb,stroke:#4b5563,color:#1f2937
+    class S1,S2,S3,S4,S5,S6,S7,S8,S9 control
+    class GEM,CLF comp
+    class IN,OUT,TK,LOG dato
+```
+
+| Momento | Control | Límite | Qué comprueba | Si falla |
+|---|---|---|---|---|
+| ① Al recibir la consulta y el adjunto | **C3** Inyección (regex) | LC-1 | Patrones sospechosos en el texto | Solo queda registrado; el flujo continúa |
+| ② Antes de ejecutar la capacidad | **C2** Acceso | LC-1 | Que el rol pueda consultar, clasificar o crear tickets | Se detiene la solicitud |
+| ③ Antes de buscar en las políticas | **C1** Permisos de recuperación | LC-2 | Qué índice le toca al rol: `publico` o `interno` | Lo interno queda fuera de la búsqueda, sin aviso en el registro |
+| ④ Al pedir una herramienta | **C6** Lista de herramientas | LC-3 | Que la herramienta esté declarada | Bloqueo registrado |
+| ⑤ | **C3** Inyección (regla de origen) | LC-3 | Que la orden venga del usuario y no de un adjunto | Bloqueo registrado |
+| ⑥ | **C2** Acceso | LC-3 | Rol `operador` y cliente de su cartera | Bloqueo registrado |
+| ⑦ | **C4** Validación de salida | LC-3 | Categoría, prioridad, longitud y ausencia de credenciales | Bloqueo registrado |
+| ⑧ | **C6** Cupo | LC-3 | Menos de 5 tickets en la sesión | Bloqueo registrado |
+| ⑨ Justo antes de crear el ticket | **C5** Confirmación | LC-3 | Confirmación explícita, del mismo borrador y sin usar | Queda pendiente o se rechaza |
+
+**Qué recorre cada flujo:** A (consultar) pasa por ①②③; B (clasificar), por ①②③ con el clasificador en medio; C (crear ticket), por los nueve. En A y B, si el adjunto esconde una orden, esa orden entra por ④. En LC-4 ningún control bloquea: solo se calcula la huella SHA-256 de los datos de entrenamiento.
+
+Esta versión también está en `notebooks/pipeline_farma_help.ipynb`.
+
+### 2.2 Versión detallada
+
 El diagrama siguiente representa el flujo completo y agrupa los componentes en los **cinco límites de confianza (`LC-1` a `LC-5`)** definidos en [modelo-de-amenazas.md](modelo-de-amenazas.md):
 
 ```mermaid
