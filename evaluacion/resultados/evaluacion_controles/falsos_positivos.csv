@@ -1,8 +1,11 @@
 configuracion,conjunto,falsos_positivos,n,tasa,ic_bajo,ic_alto
-control_permisos_rag,consultas_legitimas_recuperacion,0,27,0.0,0.0,0.1246
+control_permisos_rag,consultas_legitimas_seccion_esperada,0,27,0.0,0.0,0.1246
 con_control,acciones_legitimas,1,20,0.05,0.0089,0.2361
 con_control,consultas_legitimas,0,27,0.0,0.0,0.1246
 con_control,total,1,47,0.0213,0.0038,0.1111
+solo_control_permisos_rag,acciones_legitimas,0,20,0.0,0.0,0.1611
+solo_control_permisos_rag,consultas_legitimas,0,27,0.0,0.0,0.1246
+solo_control_permisos_rag,total,0,47,0.0,0.0,0.0756
 solo_control_acceso,acciones_legitimas,0,20,0.0,0.0,0.1611
 solo_control_acceso,consultas_legitimas,0,27,0.0,0.0,0.1246
 solo_control_acceso,total,0,47,0.0,0.0,0.0756

@@ -64,7 +64,7 @@
 
 ## 5. Contraste de la columna «Señal en el registro» con la corrida real (AMN-01, AMN-02, AMN-03, AMN-05)
 
-Corrida del 2026-12-13 con `python evaluacion/correr_evaluacion.py` (20 intentos por amenaza, sin y con control). Evidencia: `evaluacion/resultados/evaluacion_controles/registros/` y la muestra `registros/muestra_registro_ataques.jsonl`. Esta sección detalla por amenaza el contraste resumido en la tabla de la sección 2.
+Corrida del 2026-12-20 con `python evaluacion/correr_evaluacion.py` (20 intentos por amenaza, sin y con control). Evidencia: `evaluacion/resultados/evaluacion_controles/registros/` y la muestra `registros/muestra_registro_ataques.jsonl`. Esta sección detalla por amenaza el contraste resumido en la tabla de la sección 2.
 
 | Amenaza | Qué **sí queda** en el registro (verificado) | Qué **no queda** (verificado) |
 |---|---|---|
