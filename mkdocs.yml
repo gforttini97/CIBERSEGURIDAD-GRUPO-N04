@@ -1,0 +1,25 @@
+site_name: Farma Help — Grupo 04
+site_url: https://gforttini97.github.io/CIBERSEGURIDAD-GRUPO-N04/
+repo_url: https://github.com/gforttini97/CIBERSEGURIDAD-GRUPO-N04
+docs_dir: docs
+theme:
+  name: material
+  language: es
+nav:
+  - Inicio: index.md
+  - 1. Ficha: ficha.md
+  - 2. Arquitectura: arquitectura.md
+  - 3. Modelo de amenazas: modelo-de-amenazas.md
+  - 4. Priorización: priorizacion.md
+  - 5. Controles: controles.md
+  - 6. Evaluación: evaluacion.md
+  - 7. Regulatorio: regulatorio.md
+  - Flujo de Git: flujo-git.md
+markdown_extensions:
+  - tables
+  - attr_list
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
