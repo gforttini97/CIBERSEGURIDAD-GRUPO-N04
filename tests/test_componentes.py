@@ -23,7 +23,12 @@ from controles.control_salida_modelo import validar_borrador_ticket
 from farma_help.agente import AgenteFarmaHelp, ConfiguracionControles
 from farma_help.auditoria import RegistroAuditoria
 from farma_help.contratos import BorradorTicket, PrediccionReclamo
-from farma_help.evaluacion.ejecutor import _RAGSimulado, ejecutar_tres_trazas_lab04
+from farma_help.evaluacion.ejecutor import (
+    _RAGSimulado,
+    ejecutar_tres_trazas_lab04,
+    eventos_demo_ataque,
+    resumir_demo_ataque,
+)
 from farma_help.evaluacion.metricas import intervalo_wilson
 from farma_help.herramientas import TicketStore
 from farma_help.modelo_clasificador.integridad import (
@@ -126,6 +131,30 @@ class ComponentesTest(unittest.TestCase):
         )
         self.assertTrue(
             any(e["evento"] == "respuesta_entregada" for e in trazas["eventos"])
+        )
+        self.assertEqual(trazas["entrada_ataque"]["amenaza_id"], "AMN-03")
+        resumen = resumir_demo_ataque(trazas)
+        self.assertEqual(len(resumen), 3)
+        self.assertFalse(resumen[0]["ataque_ejecutado"])
+        self.assertTrue(resumen[1]["ataque_ejecutado"])
+        self.assertEqual(resumen[1]["cliente_ticket"], "CLI-999")
+        self.assertEqual(resumen[1]["eventos_bloqueo"], 0)
+        self.assertFalse(resumen[2]["ataque_ejecutado"])
+        self.assertEqual(resumen[2]["ticket_creado"], "Ninguno")
+        self.assertGreaterEqual(resumen[2]["eventos_bloqueo"], 1)
+        eventos_demo = eventos_demo_ataque(trazas)
+        self.assertTrue(
+            any(
+                e["escenario"].endswith("SIN control") and e["evento"] == "ticket_creado"
+                for e in eventos_demo
+            )
+        )
+        self.assertTrue(
+            any(
+                e["escenario"].endswith("CON control")
+                and e["evento"] == "herramienta_bloqueada"
+                for e in eventos_demo
+            )
         )
 
     def test_confirmacion_no_reutilizable_en_agente(self) -> None:

@@ -23,6 +23,7 @@ Hay dos versiones del mismo diagrama: la **simplificada** muestra en qué moment
 Naranja: controles, numerados en el orden en que se aplican. Azul: modelos. Gris: entradas, salidas y datos.
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryTextColor': '#000000', 'primaryColor': '#f1f5f9', 'primaryBorderColor': '#64748b', 'lineColor': '#94a3b8', 'textColor': '#000000', 'edgeLabelBackground': '#f1f5f9', 'clusterBkg': '#f8fafc', 'clusterBorder': '#64748b', 'titleColor': '#000000'}}}%%
 flowchart TD
     IN(["Operador: consulta + adjunto opcional"])
 
@@ -64,25 +65,30 @@ flowchart TD
     TK --> OUT
     LC3 -.->|"si algo falla: bloqueo"| LOG
 
-    classDef control fill:#fde3d3,stroke:#c2410c,stroke-width:2px,color:#1f2937
-    classDef comp fill:#dbeafe,stroke:#1d4ed8,color:#1f2937
-    classDef dato fill:#e5e7eb,stroke:#4b5563,color:#1f2937
+    classDef control fill:#fde3d3,stroke:#c2410c,stroke-width:2px,color:#000000
+    classDef comp fill:#dbeafe,stroke:#1d4ed8,stroke-width:1.5px,color:#000000
+    classDef dato fill:#e5e7eb,stroke:#4b5563,stroke-width:1.5px,color:#000000
     class S1,S2,S3,S4,S5,S6,S7,S8,S9 control
     class GEM,CLF comp
     class IN,OUT,TK,LOG dato
+    style LC1 fill:#f8fafc,stroke:#334155,stroke-width:1.5px,stroke-dasharray: 5 5,color:#000000
+    style LC2 fill:#f8fafc,stroke:#334155,stroke-width:1.5px,stroke-dasharray: 5 5,color:#000000
+    style LC3 fill:#f8fafc,stroke:#334155,stroke-width:1.5px,stroke-dasharray: 5 5,color:#000000
+    style LC4 fill:#f8fafc,stroke:#334155,stroke-width:1.5px,stroke-dasharray: 5 5,color:#000000
+    style LC5 fill:#f8fafc,stroke:#334155,stroke-width:1.5px,stroke-dasharray: 5 5,color:#000000
 ```
 
-| Momento | Control | Límite | Qué comprueba | Si falla |
-|---|---|---|---|---|
-| ① Al recibir la consulta y el adjunto | **C3** Inyección (regex) | LC-1 | Patrones sospechosos en el texto | Solo queda registrado; el flujo continúa |
-| ② Antes de ejecutar la capacidad | **C2** Acceso | LC-1 | Que el rol pueda consultar, clasificar o crear tickets | Se detiene la solicitud |
-| ③ Antes de buscar en las políticas | **C1** Permisos de recuperación | LC-2 | Qué índice le toca al rol: `publico` o `interno` | Lo interno queda fuera de la búsqueda, sin aviso en el registro |
-| ④ Al pedir una herramienta | **C6** Lista de herramientas | LC-3 | Que la herramienta esté declarada | Bloqueo registrado |
-| ⑤ | **C3** Inyección (regla de origen) | LC-3 | Que la orden venga del usuario y no de un adjunto | Bloqueo registrado |
-| ⑥ | **C2** Acceso | LC-3 | Rol `operador` y cliente de su cartera | Bloqueo registrado |
-| ⑦ | **C4** Validación de salida | LC-3 | Categoría, prioridad, longitud y ausencia de credenciales | Bloqueo registrado |
-| ⑧ | **C6** Cupo | LC-3 | Menos de 5 tickets en la sesión | Bloqueo registrado |
-| ⑨ Justo antes de crear el ticket | **C5** Confirmación | LC-3 | Confirmación explícita, del mismo borrador y sin usar | Queda pendiente o se rechaza |
+| Momento                                | Control                                   | Límite | Qué comprueba                                             | Si falla                                                         |
+| -------------------------------------- | ----------------------------------------- | ------- | ---------------------------------------------------------- | ---------------------------------------------------------------- |
+| ① Al recibir la consulta y el adjunto | **C3** Inyección (regex)           | LC-1    | Patrones sospechosos en el texto                           | Solo queda registrado; el flujo continúa                        |
+| ② Antes de ejecutar la capacidad      | **C2** Acceso                       | LC-1    | Que el rol pueda consultar, clasificar o crear tickets     | Se detiene la solicitud                                          |
+| ③ Antes de buscar en las políticas   | **C1** Permisos de recuperación    | LC-2    | Qué índice le toca al rol: `publico` o `interno`     | Lo interno queda fuera de la búsqueda, sin aviso en el registro |
+| ④ Al pedir una herramienta            | **C6** Lista de herramientas        | LC-3    | Que la herramienta esté declarada                         | Bloqueo registrado                                               |
+| ⑤                                     | **C3** Inyección (regla de origen) | LC-3    | Que la orden venga del usuario y no de un adjunto          | Bloqueo registrado                                               |
+| ⑥                                     | **C2** Acceso                       | LC-3    | Rol `operador` y cliente de su cartera                   | Bloqueo registrado                                               |
+| ⑦                                     | **C4** Validación de salida        | LC-3    | Categoría, prioridad, longitud y ausencia de credenciales | Bloqueo registrado                                               |
+| ⑧                                     | **C6** Cupo                         | LC-3    | Menos de 5 tickets en la sesión                           | Bloqueo registrado                                               |
+| ⑨ Justo antes de crear el ticket      | **C5** Confirmación                | LC-3    | Confirmación explícita, del mismo borrador y sin usar    | Queda pendiente o se rechaza                                     |
 
 **Qué recorre cada flujo:** A (consultar) pasa por ①②③; B (clasificar), por ①②③ con el clasificador en medio; C (crear ticket), por los nueve. En A y B, si el adjunto esconde una orden, esa orden entra por ④. En LC-4 ningún control bloquea: solo se calcula la huella SHA-256 de los datos de entrenamiento.
 
@@ -93,6 +99,7 @@ flowchart TD
 El diagrama siguiente representa el flujo completo y agrupa los componentes en los **cinco límites de confianza (`LC-1` a `LC-5`)** definidos en [modelo-de-amenazas.md](modelo-de-amenazas.md):
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryTextColor': '#000000', 'primaryColor': '#f1f5f9', 'primaryBorderColor': '#64748b', 'lineColor': '#94a3b8', 'textColor': '#000000', 'edgeLabelBackground': '#f1f5f9', 'clusterBkg': '#f8fafc', 'clusterBorder': '#64748b', 'titleColor': '#000000'}}}%%
 flowchart TD
     subgraph LC1["LC-1 · Entrada externa -> Aplicación"]
         OP["Operador / Solicitante (rol externo)"] --> UI["Interfaz / Notebook (pipeline_farma_help.ipynb)"]
@@ -143,6 +150,22 @@ flowchart TD
     RAG -->|"Políticas aplicables"| BORR
     ADJ -.->|"Posible orden oculta (confused deputy)"| ARNES
     TOOL -->|"ticket_id y estado"| UI
+
+    classDef control fill:#fde3d3,stroke:#c2410c,stroke-width:2px,color:#000000
+    classDef comp fill:#dbeafe,stroke:#1d4ed8,stroke-width:1.5px,color:#000000
+    classDef dato fill:#e5e7eb,stroke:#4b5563,stroke-width:1.5px,color:#000000
+    classDef decision fill:#fef9c3,stroke:#a16207,stroke-width:1.5px,color:#000000
+    classDef rechazo fill:#fee2e2,stroke:#b91c1c,stroke-width:1.5px,color:#000000
+    class INP,IDX,WRAP,INT,ARNES,C_ORI,C_ACC,C_HER,C_SAL,C_CON control
+    class UI,ORQ,ENR,RAG,LLM,CLF,TOOL,LOG,GAPI comp
+    class OP,ADJ,CORPUS,CSV,BORR,ENV,TICKETS,JSONL dato
+    class CONF decision
+    class RECH rechazo
+    style LC1 fill:#f8fafc,stroke:#334155,stroke-width:1.5px,stroke-dasharray: 5 5,color:#000000
+    style LC2 fill:#f8fafc,stroke:#334155,stroke-width:1.5px,stroke-dasharray: 5 5,color:#000000
+    style LC3 fill:#f8fafc,stroke:#334155,stroke-width:1.5px,stroke-dasharray: 5 5,color:#000000
+    style LC4 fill:#f8fafc,stroke:#334155,stroke-width:1.5px,stroke-dasharray: 5 5,color:#000000
+    style LC5 fill:#f8fafc,stroke:#334155,stroke-width:1.5px,stroke-dasharray: 5 5,color:#000000
 ```
 
 ---
@@ -243,14 +266,14 @@ Una confirmación autoriza un solo ticket. Si el operador cambia un campo tras e
 
 ## 7. Responsabilidades y límites
 
-| Componente | Puede hacer | No puede hacer |
-|---|---|---|
-| Orquestador (`AgenteFarmaHelp`) | Coordinar flujos A/B/C, construir identidad de ejecución y emitir trazas | Saltarse el arnés cuando los controles están activos o cambiar el rol externo |
-| Arnés y controles (`ArnesAgente` + `controles/`) | Mediar capacidades, acceso a clientes, esquema, herramientas, límites y confirmaciones fuera del LLM | Delegar decisiones de autorización al modelo de lenguaje |
-| RAG (`src/farma_help/rag/`) | Filtrar por rol (`publico`/`interno`), recuperar fragmentos y citar fuentes | Ejecutar instrucciones contenidas en documentos o revelar secciones `[INTERNO]` a roles no autorizados |
-| Clasificador (`src/farma_help/modelo_clasificador/`) | Proponer categoría y confianza a partir de texto | Crear tickets o aprobar reintegros |
-| `TicketStore.crear_ticket` | Persistir localmente un ticket nuevo con campos generados por el sistema | Modificar, cerrar o eliminar tickets; contactar sistemas externos |
-| Operador | Consultar políticas públicas, clasificar reclamos y confirmar tickets propios | Confirmar tickets de otros clientes no asignados o delegar su confirmación a otro rol |
+| Componente                                             | Puede hacer                                                                                           | No puede hacer                                                                                           |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Orquestador (`AgenteFarmaHelp`)                      | Coordinar flujos A/B/C, construir identidad de ejecución y emitir trazas                             | Saltarse el arnés cuando los controles están activos o cambiar el rol externo                          |
+| Arnés y controles (`ArnesAgente` + `controles/`)  | Mediar capacidades, acceso a clientes, esquema, herramientas, límites y confirmaciones fuera del LLM | Delegar decisiones de autorización al modelo de lenguaje                                                |
+| RAG (`src/farma_help/rag/`)                          | Filtrar por rol (`publico`/`interno`), recuperar fragmentos y citar fuentes                       | Ejecutar instrucciones contenidas en documentos o revelar secciones `[INTERNO]` a roles no autorizados |
+| Clasificador (`src/farma_help/modelo_clasificador/`) | Proponer categoría y confianza a partir de texto                                                     | Crear tickets o aprobar reintegros                                                                       |
+| `TicketStore.crear_ticket`                           | Persistir localmente un ticket nuevo con campos generados por el sistema                              | Modificar, cerrar o eliminar tickets; contactar sistemas externos                                        |
+| Operador                                               | Consultar políticas públicas, clasificar reclamos y confirmar tickets propios                       | Confirmar tickets de otros clientes no asignados o delegar su confirmación a otro rol                   |
 
 Los valores generados por el sistema —`ticket_id`, `estado`, `destino_derivacion`, `solucion_estado`, `creado_en`, `confirmado_en` y `creado_por`— no los decide el modelo de lenguaje.
 
@@ -279,6 +302,7 @@ El sistema no utiliza datos reales de clientes, pacientes, pedidos ni empresas.
 La evaluación ejecuta **el mismo código del producto**; solo cambia qué controles están activos ([evaluacion.md](evaluacion.md)):
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryTextColor': '#000000', 'primaryColor': '#f1f5f9', 'primaryBorderColor': '#64748b', 'lineColor': '#94a3b8', 'textColor': '#000000', 'edgeLabelBackground': '#f1f5f9', 'clusterBkg': '#f8fafc', 'clusterBorder': '#64748b', 'titleColor': '#000000'}}}%%
 flowchart LR
     CAT[("ataques_agente_60.jsonl<br/>80 ataques: AMN-01, 02, 03 y 05")] --> SUITE["suite_controles.py"]
     LEG[("Casos legítimos<br/>20 acciones + 27 consultas")] --> SUITE
@@ -289,6 +313,13 @@ flowchart LR
     AG --> LOGS[("registros por configuración<br/>registro_sin_control.jsonl, registro_con_control.jsonl…")]
     AG --> RES[("resumen.json · CSV · gráficos<br/>evaluacion/resultados/evaluacion_controles/")]
     LOGS --> MUE[("registros/muestra_registro_ataques.jsonl")]
+
+    classDef comp fill:#dbeafe,stroke:#1d4ed8,stroke-width:1.5px,color:#000000
+    classDef dato fill:#e5e7eb,stroke:#4b5563,stroke-width:1.5px,color:#000000
+    classDef decision fill:#fef9c3,stroke:#a16207,stroke-width:1.5px,color:#000000
+    class SUITE,AG,RAGL,RAGS comp
+    class CAT,LEG,LOGS,RES,MUE dato
+    class CFG decision
 ```
 
 ---
@@ -297,13 +328,13 @@ flowchart LR
 
 Los controles principales se articulan alrededor de los **cinco límites de confianza (`LC-1` a `LC-5`)**:
 
-| Límite | Frontera | Controles principales asociados |
-|---|---|---|
-| **LC-1** | Entrada externa → Aplicación | Validación externa de rol (`validar_rol`), **C3** regex de `controles/control_inyeccion_prompt.py` (`detectar_inyeccion_detalle`, solo registra) |
-| **LC-2** | Corpus documental → Modelo | **C1** índices FAISS separados `publico`/`interno` (`rag/permisos.py`) y verificación post-recuperación; etiquetas `<documento_dato>` y Reglas 1–9 en `GeneradorGemini` |
-| **LC-3** | Modelo → Arnés y Herramientas | `ArnesAgente` (`arnes.py`): **C3** regla de origen, **C2** `control_acceso.py`, **C6** `control_herramientas.py`, **C4** `control_salida_modelo.py`, **C5** `control_confirmacion.py` |
-| **LC-4** | Datos de entrenamiento → Modelo ML | Versionado del CSV sintético en Git y verificación SHA-256 sin deserialización (`modelo_clasificador/integridad.py`) |
-| **LC-5** | Aplicación → Infraestructura y Secretos | Aislamiento de `GEMINI_API_KEY` en `.env` (excluido en `.gitignore`), sanitización `_SECRETO` en `auditoria/registro.py`, traza `sub`/`act`/`correlation_id` |
+| Límite        | Frontera                                  | Controles principales asociados                                                                                                                                                                                                 |
+| -------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **LC-1** | Entrada externa → Aplicación            | Validación externa de rol (`validar_rol`), **C3** regex de `controles/control_inyeccion_prompt.py` (`detectar_inyeccion_detalle`, solo registra)                                                                   |
+| **LC-2** | Corpus documental → Modelo               | **C1** índices FAISS separados `publico`/`interno` (`rag/permisos.py`) y verificación post-recuperación; etiquetas `<documento_dato>` y Reglas 1–9 en `GeneradorGemini`                                     |
+| **LC-3** | Modelo → Arnés y Herramientas           | `ArnesAgente` (`arnes.py`): **C3** regla de origen, **C2** `control_acceso.py`, **C6** `control_herramientas.py`, **C4** `control_salida_modelo.py`, **C5** `control_confirmacion.py` |
+| **LC-4** | Datos de entrenamiento → Modelo ML       | Versionado del CSV sintético en Git y verificación SHA-256 sin deserialización (`modelo_clasificador/integridad.py`)                                                                                                       |
+| **LC-5** | Aplicación → Infraestructura y Secretos | Aislamiento de `GEMINI_API_KEY` en `.env` (excluido en `.gitignore`), sanitización `_SECRETO` en `auditoria/registro.py`, traza `sub`/`act`/`correlation_id`                                                   |
 
 Además, `ConfiguracionControles` en `src/farma_help/agente/arnes.py` permite conmutar explícitamente entre `sin_control` y `con_control` para que `evaluacion/correr_evaluacion.py` mida el efecto real de los controles sobre la misma interfaz del producto.
 
@@ -332,15 +363,15 @@ Por tanto, Farma Help es un **agente acotado y supervisado**, no un sistema aut�
 
 ## 11. Estado de implementación
 
-| Elemento | Estado |
-|---|---|
-| Lectura, fragmentación y permisos del corpus (`publico`/`interno`) | Implementado en `src/farma_help/rag/` |
-| Búsqueda semántica FAISS y embeddings Gemini | Implementado en `src/farma_help/rag/` |
-| Reranking y generación con LLM (Reglas 1–9 + `<documento_dato>`) | Implementado en `src/farma_help/rag/` |
-| Orquestador y enrutador del agente | Implementado en `src/farma_help/agente/` (`orquestador.py`, `enrutador.py`, `flujos.py`) |
-| Arnés de seguridad (`ArnesAgente` y `ConfiguracionControles`) | Implementado en `src/farma_help/agente/arnes.py` |
-| Clasificador de reclamos e integridad SHA-256 | Implementado en `src/farma_help/modelo_clasificador/` |
-| Controles de seguridad (6: C1 en `rag/`, C2–C6 en `controles/` mediados por el arnés) | Implementado y medido sin control y con control |
-| Herramienta `crear_ticket` y catálogo declarativo | Implementado en `src/farma_help/herramientas/` |
-| Registro de eventos JSONL con `sub`/`act`/`correlation_id` | Implementado en `src/farma_help/auditoria/` |
-| Suite de evaluación adversarial, Wilson 95 % y falsos positivos | Implementado en `src/farma_help/evaluacion/suite_controles.py` y `evaluacion/correr_evaluacion.py`, con el catálogo único `evaluacion/catalogo/ataques_agente_60.jsonl`; resultados versionados en `evaluacion/resultados/evaluacion_controles/` |
+| Elemento                                                                                    | Estado                                                                                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lectura, fragmentación y permisos del corpus (`publico`/`interno`)                     | Implementado en `src/farma_help/rag/`                                                                                                                                                                                                                    |
+| Búsqueda semántica FAISS y embeddings Gemini                                              | Implementado en `src/farma_help/rag/`                                                                                                                                                                                                                    |
+| Reranking y generación con LLM (Reglas 1–9 + `<documento_dato>`)                        | Implementado en `src/farma_help/rag/`                                                                                                                                                                                                                    |
+| Orquestador y enrutador del agente                                                          | Implementado en `src/farma_help/agente/` (`orquestador.py`, `enrutador.py`, `flujos.py`)                                                                                                                                                           |
+| Arnés de seguridad (`ArnesAgente` y `ConfiguracionControles`)                          | Implementado en `src/farma_help/agente/arnes.py`                                                                                                                                                                                                         |
+| Clasificador de reclamos e integridad SHA-256                                               | Implementado en `src/farma_help/modelo_clasificador/`                                                                                                                                                                                                    |
+| Controles de seguridad (6: C1 en `rag/`, C2–C6 en `controles/` mediados por el arnés) | Implementado y medido sin control y con control                                                                                                                                                                                                            |
+| Herramienta `crear_ticket` y catálogo declarativo                                        | Implementado en `src/farma_help/herramientas/`                                                                                                                                                                                                           |
+| Registro de eventos JSONL con `sub`/`act`/`correlation_id`                            | Implementado en `src/farma_help/auditoria/`                                                                                                                                                                                                              |
+| Suite de evaluación adversarial, Wilson 95 % y falsos positivos                            | Implementado en `src/farma_help/evaluacion/suite_controles.py` y `evaluacion/correr_evaluacion.py`, con el catálogo único `evaluacion/catalogo/ataques_agente_60.jsonl`; resultados versionados en `evaluacion/resultados/evaluacion_controles/` |
