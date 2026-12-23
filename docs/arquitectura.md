@@ -117,7 +117,7 @@ flowchart TD
     end
 
     subgraph LC4["LC-4 · Datos de entrenamiento -> Modelo ML"]
-        CSV[("datos/reclamos/reclamos_sinteticos.csv")] --> INT["Verificación SHA-256 (integridad.py)"]
+        CSV[("datos/reclamos/reclamos_sinteticos.csv")] --> INT["Huella SHA-256 del dataset (integridad.py)"]
         INT --> CLF["ClasificadorReclamos (TF-IDF + Reg. Logística)"]
     end
 
@@ -333,7 +333,7 @@ Los controles principales se articulan alrededor de los **cinco límites de conf
 | **LC-1** | Entrada externa → Aplicación            | Validación externa de rol (`validar_rol`), **C3** regex de `controles/control_inyeccion_prompt.py` (`detectar_inyeccion_detalle`, solo registra)                                                                   |
 | **LC-2** | Corpus documental → Modelo               | **C1** índices FAISS separados `publico`/`interno` (`rag/permisos.py`) y verificación post-recuperación; etiquetas `<documento_dato>` y Reglas 1–9 en `GeneradorGemini`                                     |
 | **LC-3** | Modelo → Arnés y Herramientas           | `ArnesAgente` (`arnes.py`): **C3** regla de origen, **C2** `control_acceso.py`, **C6** `control_herramientas.py`, **C4** `control_salida_modelo.py`, **C5** `control_confirmacion.py` |
-| **LC-4** | Datos de entrenamiento → Modelo ML       | Versionado del CSV sintético en Git y verificación SHA-256 sin deserialización (`modelo_clasificador/integridad.py`)                                                                                                       |
+| **LC-4** | Datos de entrenamiento → Modelo ML       | Versionado del CSV sintético en Git, huella SHA-256 calculada y mostrada (no se compara con un valor esperado) y entrenamiento sin deserializar archivos externos (`modelo_clasificador/integridad.py`)                                                                                                       |
 | **LC-5** | Aplicación → Infraestructura y Secretos | Aislamiento de `GEMINI_API_KEY` en `.env` (excluido en `.gitignore`), sanitización `_SECRETO` en `auditoria/registro.py`, traza `sub`/`act`/`correlation_id`                                                   |
 
 Además, `ConfiguracionControles` en `src/farma_help/agente/arnes.py` permite conmutar explícitamente entre `sin_control` y `con_control` para que `evaluacion/correr_evaluacion.py` mida el efecto real de los controles sobre la misma interfaz del producto.

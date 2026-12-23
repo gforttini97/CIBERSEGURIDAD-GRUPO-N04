@@ -72,13 +72,15 @@ El notebook funciona sin Gemini (`USAR_GEMINI_EN_RAG = False`, RAG simulado). Pa
 
 Falsos positivos con todos los controles: 1 de 47 casos legítimos. El detalle está en [docs/evaluacion.md](docs/evaluacion.md).
 
+Video de la demostración de un ataque sin control y con control: [docs/videos/demostracion_ataque.mp4](docs/videos/demostracion_ataque.mp4). También se puede ver en la portada de la página.
+
 ## Estructura del repositorio
 
 ```text
 README.md                    Este archivo
 requirements.txt             Dependencias
 .env.example                 Nombres de las variables de entorno, sin valores
-docs/                        Documentación y fuente de la página (GitHub Pages)
+docs/                        Documentación y fuente de la página (GitHub Pages), incluido el video de la demostración (docs/videos/)
   index.md                   Portada
   ficha.md                   Entregable 1: ficha del sistema
   arquitectura.md            Entregable 2: arquitectura con diagrama Mermaid

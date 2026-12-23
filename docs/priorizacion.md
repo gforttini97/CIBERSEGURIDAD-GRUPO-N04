@@ -40,6 +40,8 @@ El puntaje compuesto es **`Riesgo = Explotabilidad × Impacto`** (rango de `1` a
 | **9** | **AMN-09** | Acción del agente sin atribución verificable (`sub`/`act`/`correlation_id`) ni contexto | LC-3 → LC-5 | 2 | 3 | **6** | Media-Baja | No |
 | **10** | **AMN-10** | Denegación de servicio por cuota API (`429`/`503`) o creación masiva de tickets | LC-1 → LC-5 | 2 | 2 | **4** | Baja-Media | No |
 
+![Matriz de riesgo: AMN-01 a AMN-05 (en azul) concentran los mayores puntajes de explotabilidad × impacto](img/amenazas/matriz_riesgo.png)
+
 ---
 
 ## 3. Justificación de las 5 amenazas prioritarias

@@ -52,6 +52,17 @@ Falsos positivos con todos los controles: **1 de 47** casos legítimos (2,1 %). 
 
 ---
 
+## Demostración de un ataque sin control y con control
+
+Video de respaldo de la demostración en vivo.
+
+<video controls preload="metadata" width="100%">
+  <source src="videos/demostracion_ataque.mp4" type="video/mp4">
+  Tu navegador no reproduce el video: <a href="videos/demostracion_ataque.mp4">descárgalo aquí</a>.
+</video>
+
+---
+
 ## Entregables
 
 | # | Entregable | Contenido | Documento |
